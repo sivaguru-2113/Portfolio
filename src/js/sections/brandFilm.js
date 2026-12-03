@@ -10,20 +10,25 @@ let fontPromise = null;
 function ensureBrandFont() {
   if (!fontPromise) {
     if (typeof FontFace !== 'undefined') {
-      const face = new FontFace('ArchivoBrandFilm', BRAND_FONT_SRC, {
-        weight: '100 900',
-        stretch: '62% 125%',
+      const quilonFace = new FontFace('Quilon', "url('/fonts/quilon-var.woff2') format('woff2')", {
+        weight: '400 700',
+        style: 'normal',
         display: 'swap',
       });
-      fontPromise = face
-        .load()
-        .then((loaded) => {
-          document.fonts.add(loaded);
-          return loaded;
+      const zodiakFace = new FontFace('Zodiak', "url('/fonts/zodiak-var.woff2') format('woff2')", {
+        weight: '100 900',
+        style: 'normal',
+        display: 'swap',
+      });
+      fontPromise = Promise.allSettled([quilonFace.load(), zodiakFace.load()])
+        .then((results) => {
+          results.forEach((r) => {
+            if (r.status === 'fulfilled' && r.value) document.fonts.add(r.value);
+          });
         })
-        .catch(() => document.fonts.load('900 100px Archivo').catch(() => null));
+        .catch(() => document.fonts.load('700 100px Quilon').catch(() => null));
     } else {
-      fontPromise = document.fonts.load('900 100px Archivo').catch(() => null);
+      fontPromise = document.fonts.load('700 100px Quilon').catch(() => null);
     }
   }
   return fontPromise;
@@ -49,7 +54,7 @@ export function initBrandFilm(sectionEl, { calm = false } = {}) {
 
   const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),P=(t,a,b)=>cl((t-a)/(b-a)),eo=v=>1-Math.pow(1-v,3),bk=v=>{const c=1.7;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)},eio=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
   const hs=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-  const F=s=>`900 semi-expanded ${s}px "ArchivoBrandFilm",Archivo,"Arial Black",Impact,sans-serif`;
+  const F=s=>`700 ${s}px "Quilon",Arial,sans-serif`;
   const img=s=>{const i=new Image();i.src=s;return i},LG=L.map(img),SI=img(SILU),SG=img(SIGU),TC={};
   function tint(im,c,k){if(TC[k])return TC[k];if(!im.naturalWidth)return im;const o=document.createElement('canvas');o.width=im.naturalWidth;o.height=im.naturalHeight;const q=o.getContext('2d');q.drawImage(im,0,0);q.globalCompositeOperation='source-in';q.fillStyle=c;q.fillRect(0,0,o.width,o.height);return TC[k]=o}
   const fit=(s,mw,sz)=>{x.font=F(sz);return Math.min(sz,sz*mw/x.measureText(s).width)};

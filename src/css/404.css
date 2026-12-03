@@ -52,7 +52,7 @@ body {
 
 .err-digit {
   position: relative;
-  font-family: 'Archivo', sans-serif;
+  font-family: var(--f-serif, 'Zodiak', Georgia, serif);
   font-size: clamp(9.5rem, 27vw, 25rem);
   font-weight: 900;
   line-height: 0.78;
@@ -140,18 +140,18 @@ body {
 
 .err-title {
   margin: clamp(22px, 3.6vh, 38px) 0 0;
-  font-family: 'Archivo', sans-serif;
-  font-size: clamp(22px, 2.5vw, 34px);
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  line-height: 1;
+  font-family: var(--f-serif, 'Zodiak', Georgia, serif);
+  font-size: clamp(24px, 2.7vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
   color: var(--ink, #000000);
   will-change: transform, opacity;
 }
 
 .err-msg {
   margin: 10px 0 0;
-  font-family: 'Archivo', sans-serif;
+  font-family: var(--f-sans, 'Quilon', sans-serif);
   font-size: clamp(13.5px, 1.15vw, 16.5px);
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -170,7 +170,7 @@ body {
   background: var(--ink, #000000);
   border: 1.5px solid var(--ink, #000000);
   color: var(--bone, #bdb9a9);
-  font-family: 'Archivo', sans-serif;
+  font-family: var(--f-sans, 'Quilon', sans-serif);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
