@@ -189,9 +189,10 @@ export function initHeroGl(canvas) {
   };
 
   const fit = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.0) * (window.innerWidth < 800 ? 0.65 : 0.78);
-    const w = Math.max(320, Math.round(window.innerWidth * dpr));
-    const h = Math.max(240, Math.round(window.innerHeight * dpr));
+    const isPhone = window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.0) * (isPhone ? 0.55 : window.innerWidth < 1024 ? 0.68 : 0.78);
+    const w = Math.max(280, Math.round(window.innerWidth * dpr));
+    const h = Math.max(220, Math.round(window.innerHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -250,6 +251,13 @@ export function initHeroGl(canvas) {
     if (wokeUp) drawFrame(true);
   };
   window.addEventListener('scroll', onTickLiveCheck, { passive: true });
+  const onPortfolioResume = () => {
+    fit();
+    const inZone = isWithinHeroZone();
+    live = inZone;
+    if (inZone) drawFrame(true);
+  };
+  window.addEventListener('portfolio:resume', onPortfolioResume);
   const st = heroEl ? { kill: () => window.removeEventListener('scroll', onTickLiveCheck) } : null;
 
   return {
@@ -257,6 +265,7 @@ export function initHeroGl(canvas) {
       gsap.ticker.remove(onTick);
       window.removeEventListener('resize', fit);
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('portfolio:resume', onPortfolioResume);
       canvas.removeEventListener('webglcontextlost', onContextLost, false);
       canvas.removeEventListener('webglcontextrestored', onContextRestored, false);
       if (st) st.kill();

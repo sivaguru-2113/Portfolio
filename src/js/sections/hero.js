@@ -6,14 +6,14 @@ import { initHeroGl } from '../gfx/heroGl.js';
  * Calculates the dynamic scale factor required for the original-sized circle (.sun)
  * to expand until it covers the entire viewport diagonal with margin to spare.
  */
-export function getSunEnlargeScale() {
+export function getSunEnlargeScale(sunEl) {
   const w = window.innerWidth;
   const h = window.innerHeight;
   const diag = Math.hypot(w, h);
-  // Base circle diameter matches CSS: clamp(380px, 52vw, 720px)
-  const base = Math.min(Math.max(380, w * 0.52), 720);
-  const margin = h > w ? 1.52 : 1.25;
-  return Math.max(3.6, (diag * margin) / base);
+  const measured = sunEl?.offsetWidth;
+  const base = measured && measured > 40 ? measured : Math.min(Math.max(380, w * 0.52), 720);
+  const margin = h > w ? 1.72 : 1.25;
+  return Math.max(4.0, (diag * margin) / base);
 }
 
 /**
@@ -65,11 +65,11 @@ export function buildHeroIntro() {
   const hudItems = qsa('[data-hero-hud-item]');
   const canvas = document.querySelector('#hero-gl');
 
-  // Initial states: circle starts at scale 0.75 and blooms to full original size 1.0
+  // Initial states: explicit x: 0, y: 0 prevents GSAP from double-applying CSS translate(-50%)
   gsap.set([...solidChars, ...hollowChars], { yPercent: 125, opacity: 0 });
-  if (silhouette) gsap.set(silhouette, { xPercent: -50, y: 60, opacity: 0, scale: 1 });
-  if (sun) gsap.set(sun, { xPercent: -50, yPercent: -50, scale: 0.75, opacity: 0.7 });
-  if (signature) gsap.set(signature, { xPercent: -50, yPercent: -50 });
+  if (silhouette) gsap.set(silhouette, { x: 0, xPercent: -50, y: 60, opacity: 0, scale: 1 });
+  if (sun) gsap.set(sun, { x: 0, y: 0, xPercent: -50, yPercent: -50, opacity: 0 });
+  if (signature) gsap.set(signature, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
   if (appCards.length) gsap.set(appCards, { scale: 0.42, y: 26, opacity: 0 });
   if (roleChars.length) gsap.set(roleChars, { yPercent: 115, opacity: 0 });
   if (hudItems.length) gsap.set(hudItems, { y: 18, opacity: 0 });
@@ -77,7 +77,7 @@ export function buildHeroIntro() {
 
   if (calm) {
     igniteSignatureCrimson();
-    if (signature) gsap.set(signature, { xPercent: -50, yPercent: -50 });
+    if (signature) gsap.set(signature, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
     tl.set([...solidChars, ...hollowChars, silhouette, sun, canvas].filter(Boolean), {
       opacity: 1,
       x: 0,
@@ -86,7 +86,8 @@ export function buildHeroIntro() {
       scale: 1,
       rotation: 0,
     });
-    if (silhouette) tl.set(silhouette, { xPercent: -50, y: 0, opacity: 1, scale: 1 });
+    if (sun) tl.set(sun, { x: 0, y: 0, xPercent: -50, yPercent: -50, scale: 1, opacity: 1 });
+    if (silhouette) tl.set(silhouette, { x: 0, xPercent: -50, y: 0, opacity: 1, scale: 1 });
     if (appCards.length) tl.set(appCards, { opacity: 0 });
     if (roleChars.length) tl.set(roleChars, { opacity: 0 });
     if (hudItems.length) tl.set(hudItems, { opacity: 0 });
@@ -98,9 +99,9 @@ export function buildHeroIntro() {
     tl.to(canvas, { opacity: 1, duration: 1.0, ease: 'power2.out' }, 0);
   }
 
-  // 1. Red sun circle blooms to its full original size (scale: 1)
+  // 1. Red sun circle blooms in opacity (scale owned exclusively by flyTl)
   if (sun) {
-    tl.to(sun, { scale: 1, opacity: 1, duration: 0.7, ease: 'power2.out' }, 0);
+    tl.to(sun, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0);
   }
 
   // 2. Sivaguru Silhouette Anchor smoothly rises into alignment
@@ -197,17 +198,19 @@ export function initHero() {
     );
   }
 
-  let getHeroEndY = () => hero.offsetTop + hero.offsetHeight * 3.4;
+  const isMobilePhone = () => window.innerWidth <= 767;
+  let getHeroEndY = () => hero.offsetTop + hero.offsetHeight * (isMobilePhone() ? 2.05 : 3.4);
 
-  // ── 3D Elliptical App Logo Carousel Orbit Around Silhouette ──
+  // ── 3D Elliptical App Logo Carousel Orbit Around Silhouette (Tablet & Desktop only) ──
   if (appNodes.length) {
     let phase = 0.25;
     const renderOrbit = () => {
+      if (isMobilePhone()) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const isCompact = vw <= 768;
-      const rx = isCompact ? Math.min(vw * 0.395, 158) : Math.min(vw * 0.25, 340);
-      const ry = isCompact ? Math.min(vh * 0.058, 50) : Math.min(vh * 0.088, 70);
+      const isCompact = vw <= 900;
+      const rx = isCompact ? Math.min(vw * 0.34, 240) : Math.min(vw * 0.25, 340);
+      const ry = isCompact ? Math.min(vh * 0.068, 56) : Math.min(vh * 0.088, 70);
       const total = appNodes.length;
 
       for (let i = 0; i < total; i += 1) {
@@ -218,7 +221,7 @@ export function initHero() {
         const depth = (sinA + 1) * 0.5;
         const x = cosA * rx;
         const y = sinA * ry - cosA * rx * 0.068;
-        const s = isCompact ? 0.78 + depth * 0.34 : 0.62 + depth * 0.48;
+        const s = isCompact ? 0.72 + depth * 0.36 : 0.62 + depth * 0.48;
         const op = 0.38 + depth * 0.62;
 
         node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
@@ -230,7 +233,7 @@ export function initHero() {
     renderOrbit();
     if (!reducedMotion()) {
       gsap.ticker.add((_, deltaTime) => {
-        if (document.hidden) return;
+        if (document.hidden || isMobilePhone()) return;
         const st = flyTl?.scrollTrigger;
         // Skip expensive DOM writes while cards are hidden at rest on landing (progress < 0.25) or far below hero
         if (!st || st.progress < 0.25 || window.scrollY > getHeroEndY() + window.innerHeight * 0.35) return;
@@ -281,7 +284,7 @@ export function initHero() {
       trigger: hero,
       id: 'hero',
       start: 'top top',
-      end: '+=240%',
+      end: () => (isMobilePhone() ? '+=105%' : '+=240%'),
       pin: true,
       scrub: 0.22,
       anticipatePin: 1,
@@ -291,7 +294,11 @@ export function initHero() {
         heroGl?.redraw();
       },
       onLeave: () => {
-        hero.classList.add('is-blinds-backdrop');
+        if (!isMobilePhone()) {
+          hero.classList.add('is-blinds-backdrop');
+        } else {
+          hero.classList.remove('is-blinds-backdrop');
+        }
         notifyCornerContrast();
       },
       onEnterBack: () => {
@@ -306,6 +313,7 @@ export function initHero() {
         notifyCornerContrast();
       },
       onRefresh: () => {
+        if (isMobilePhone()) hero.classList.remove('is-blinds-backdrop');
         cacheMaskMetrics();
         syncRoleMask();
         heroGl?.redraw();
@@ -313,15 +321,23 @@ export function initHero() {
       },
     },
   });
-  getHeroEndY = () => flyTl.scrollTrigger?.end ?? hero.offsetHeight * 3.4;
+  getHeroEndY = () => flyTl.scrollTrigger?.end ?? hero.offsetHeight * (isMobilePhone() ? 2.05 : 3.4);
 
   // 1. Red sun circle expands from original scale 1 to full screen crimson coverage
   if (sun) {
     flyTl.fromTo(
       sun,
-      { xPercent: -50, yPercent: -50, scale: 1 },
-      { scale: () => getSunEnlargeScale(), duration: 1.35, ease: 'power2.inOut' },
-      0.12
+      { x: 0, y: 0, xPercent: -50, yPercent: -50, scale: 1 },
+      {
+        x: 0,
+        y: 0,
+        xPercent: -50,
+        yPercent: -50,
+        scale: () => getSunEnlargeScale(sun),
+        duration: isMobilePhone() ? 0.72 : 1.35,
+        ease: 'power2.inOut',
+      },
+      0.08
     );
   }
 
@@ -419,18 +435,20 @@ export function initHero() {
     );
   }
 
-  // 5. Silhouette stays anchored (no downward exit) and zooms into upper body over the crimson screen
+  // 5. Silhouette stays anchored (no downward exit) and zooms cleanly by form factor
   if (heroSubject) {
     flyTl.fromTo(
       heroSubject,
-      { xPercent: -50, y: 0, scale: 1, opacity: 1, transformOrigin: '50% 22%' },
+      { x: 0, xPercent: -50, y: 0, scale: 1, opacity: 1, transformOrigin: '50% 22%' },
       {
+        x: 0,
         xPercent: -50,
         y: 0,
-        scale: 1.85,
+        scale: () => (isMobilePhone() ? 1.56 : 1.85),
         opacity: 1,
         duration: 1.35,
         ease: 'power2.inOut',
+        immediateRender: false,
         onUpdate: syncRoleMask,
       },
       0.15

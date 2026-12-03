@@ -59,8 +59,10 @@ export function initDepthGallery(root, { calm = false, isSectionActive = () => t
     return d > count / 2 ? d - count : d;
   };
 
+  const isPhone = () => window.innerWidth < 768;
+
   const applyHoverTransform = () => {
-    if (calm || !parallaxReady) return;
+    if (calm || !parallaxReady || isPhone()) return;
     const item = slides[active];
     if (!item) return;
     item.style.transition =
@@ -69,15 +71,16 @@ export function initDepthGallery(root, { calm = false, isSectionActive = () => t
   };
 
   const render = (animateShine = false) => {
+    const mobile = isPhone();
     const isNarrow = stageW < 340;
-    const gapX = Math.round(stageW * (isNarrow ? 0.16 : 0.18));
-    const gapY = Math.round(stageW * (isNarrow ? 0.22 : 0.24));
-    const sideDepth = Math.round(stageW * 0.24);
+    const gapX = mobile ? Math.round(stageW * 0.9) : Math.round(stageW * (isNarrow ? 0.16 : 0.18));
+    const gapY = mobile ? 0 : Math.round(stageW * (isNarrow ? 0.22 : 0.24));
+    const sideDepth = mobile ? 0 : Math.round(stageW * 0.24);
 
     slideLayers.forEach(({ slide, shade, rim, shine }, i) => {
       const off = getOffset(i);
       const abs = Math.abs(off);
-      const visible = abs <= 2;
+      const visible = mobile ? abs <= 1 : abs <= 2;
 
       slide.classList.toggle('is-active', off === 0);
       slide.classList.toggle('is-prev', off === -1);
@@ -88,34 +91,38 @@ export function initDepthGallery(root, { calm = false, isSectionActive = () => t
         slide.style.opacity = '0';
         slide.style.pointerEvents = 'none';
         slide.style.zIndex = '0';
-        slide.style.transform = `perspective(${PERSPECTIVE}px) translate3d(0px, 0px, ${-sideDepth * 2.4}px) scale(0.56)`;
+        slide.style.transform = mobile
+          ? `translate3d(${off > 0 ? stageW : -stageW}px, 0px, 0px) scale(0.86)`
+          : `perspective(${PERSPECTIVE}px) translate3d(0px, 0px, ${-sideDepth * 2.4}px) scale(0.56)`;
         return;
       }
 
       const sign = Math.sign(off);
-      const tx = off === 0 ? 0 : sign * gapX * (abs === 1 ? 1 : 1 + (abs - 1) * 0.5);
-      const ty = off === 0 ? 0 : sign * gapY * (abs === 1 ? 1 : 1 + (abs - 1) * 0.45);
-      const tz = -abs * sideDepth;
-      const scale = abs === 0 ? 1 : SIDE_SCALE * Math.pow(0.86, abs - 1);
-      const opacity = abs === 0 ? 1 : SIDE_OPACITY * Math.pow(0.52, abs - 1);
-      const rotX = abs === 0 ? tiltY : 0;
-      const rotY = abs === 0 ? tiltX : off * SIDE_ROTATE;
+      const tx = off === 0 ? 0 : mobile ? sign * gapX : sign * gapX * (abs === 1 ? 1 : 1 + (abs - 1) * 0.5);
+      const ty = off === 0 || mobile ? 0 : sign * gapY * (abs === 1 ? 1 : 1 + (abs - 1) * 0.45);
+      const tz = mobile ? 0 : -abs * sideDepth;
+      const scale = abs === 0 ? 1 : mobile ? 0.9 : SIDE_SCALE * Math.pow(0.86, abs - 1);
+      const opacity = abs === 0 ? 1 : mobile ? 0.36 : SIDE_OPACITY * Math.pow(0.52, abs - 1);
+      const rotX = abs === 0 && !mobile ? tiltY : 0;
+      const rotY = mobile ? 0 : abs === 0 ? tiltX : off * SIDE_ROTATE;
 
       slide.style.zIndex = String(10 - abs * 2);
       slide.style.pointerEvents = 'auto';
       slide.style.cursor = abs === 0 ? 'default' : 'pointer';
       slide.style.opacity = String(opacity);
-      slide.style.transition = `transform ${TRANSITION_MS}ms cubic-bezier(0.16, 1, 0.3, 1), opacity ${TRANSITION_MS}ms ease, box-shadow ${TRANSITION_MS}ms ease`;
-      slide.style.transform = `perspective(${PERSPECTIVE}px) translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
+      slide.style.transition = `transform ${mobile ? 420 : TRANSITION_MS}ms cubic-bezier(0.16, 1, 0.3, 1), opacity ${mobile ? 380 : TRANSITION_MS}ms ease, box-shadow ${TRANSITION_MS}ms ease`;
+      slide.style.transform = mobile
+        ? `translate3d(${tx}px, 0px, 0px) scale(${scale})`
+        : `perspective(${PERSPECTIVE}px) translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
 
       if (abs > 0) {
         const shadeAlpha = Math.min(0.54, abs * 0.27);
-        shade.style.opacity = '1';
+        shade.style.opacity = mobile ? '0' : '1';
         shade.style.background =
           off > 0
             ? `linear-gradient(to right, transparent 16%, rgba(0,0,0,${shadeAlpha}) 100%)`
             : `linear-gradient(to left, transparent 16%, rgba(0,0,0,${shadeAlpha}) 100%)`;
-        rim.style.opacity = '1';
+        rim.style.opacity = mobile ? '0' : '1';
         rim.style.background =
           off < 0
             ? 'linear-gradient(to right, rgba(255,255,255,0.12) 0px, transparent 2px)'
@@ -123,7 +130,7 @@ export function initDepthGallery(root, { calm = false, isSectionActive = () => t
       } else {
         shade.style.opacity = '0';
         rim.style.opacity = '0';
-        if (animateShine && !calm) {
+        if (animateShine && !calm && !mobile) {
           shine.classList.remove('is-sweeping');
           requestAnimationFrame(() => {
             requestAnimationFrame(() => shine.classList.add('is-sweeping'));
@@ -164,19 +171,24 @@ export function initDepthGallery(root, { calm = false, isSectionActive = () => t
     }
   };
 
+  const isInViewport = () => {
+    const r = root.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  };
+
   const startAuto = () => {
     stopAuto();
     if (calm || count < 2) return;
     autoTimer = setInterval(() => {
-      if (!isStageHovered && !isDragging && !document.hidden && isSectionActive()) {
+      if (!isStageHovered && !isDragging && !document.hidden && isSectionActive() && (!isPhone() || isInViewport())) {
         goTo(active + 1, true);
       }
-    }, AUTOPLAY_MS);
+    }, isPhone() ? 3600 : AUTOPLAY_MS);
   };
 
   slides.forEach((slide, idx) => {
     slide.addEventListener('pointermove', (e) => {
-      if (calm || !parallaxReady || idx !== active) return;
+      if (calm || !parallaxReady || idx !== active || isPhone() || e.pointerType !== 'mouse') return;
       const r = slide.getBoundingClientRect();
       const nx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
       const ny = (e.clientY - r.top - r.height / 2) / (r.height / 2);
@@ -186,7 +198,7 @@ export function initDepthGallery(root, { calm = false, isSectionActive = () => t
     });
 
     slide.addEventListener('pointerleave', () => {
-      if (idx !== active) return;
+      if (idx !== active || isPhone()) return;
       tiltX = 0;
       tiltY = 0;
       slides[active].style.transition = `transform ${TRANSITION_MS}ms cubic-bezier(0.16, 1, 0.3, 1), opacity ${TRANSITION_MS}ms ease`;

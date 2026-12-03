@@ -63,7 +63,12 @@ export function initClocks() {
     qsa('[data-date-value]').forEach((el) => (el.textContent = formatters.date.format(now)));
   };
   tick();
-  setInterval(tick, 1000);
+  setInterval(() => {
+    if (!document.hidden) tick();
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) tick();
+  });
   qsa('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 }
 

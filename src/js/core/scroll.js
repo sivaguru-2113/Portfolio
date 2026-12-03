@@ -53,7 +53,8 @@ export function scrollToTarget(target, { offset = 0, duration = 1.4, immediate =
   let dest = target;
   if (typeof target === 'string') {
     const cleanId = target.replace(/^#/, '');
-    if (cleanId === 'story-track' || cleanId === 'craft' || cleanId === 'path') {
+    const isDesktopOrTablet = window.innerWidth >= 768;
+    if (isDesktopOrTablet && (cleanId === 'story-track' || cleanId === 'craft' || cleanId === 'path')) {
       const storySt = ScrollTrigger.getById('story-track');
       if (storySt) {
         const frac = cleanId === 'story-track' ? 0.21 : cleanId === 'path' ? 0.48 : 0.92;
@@ -61,7 +62,7 @@ export function scrollToTarget(target, { offset = 0, duration = 1.4, immediate =
       } else {
         dest = document.querySelector(target);
       }
-    } else {
+    } else if (isDesktopOrTablet) {
       const stId = ID_TRIGGER_MAP[cleanId];
       const st = stId ? ScrollTrigger.getById(stId) : null;
       if (st) {
@@ -69,6 +70,8 @@ export function scrollToTarget(target, { offset = 0, duration = 1.4, immediate =
       } else {
         dest = document.querySelector(target);
       }
+    } else {
+      dest = document.querySelector(target);
     }
   }
   if (dest === null || dest === undefined) return;

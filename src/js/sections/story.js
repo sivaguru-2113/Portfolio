@@ -48,13 +48,13 @@ export function initStory() {
     e.style.strokeDashoffset = 1;
   });
 
-  // ── 02 · #story-track (SMOOTH SCROLL WITH SECTION LOCK & STAGED 3-PANEL REVEALS) ──
+  const mm = gsap.matchMedia();
+
+  // ── 02 · #story-track (DESKTOP/TABLET HORIZONTAL PARALLAX vs MOBILE VERTICAL FLOW) ──
   const storyTrack = $('#story-track');
   const storySlider = $('#story-slider');
 
   if (storyTrack && storySlider) {
-    let storyTl = null;
-
     // Elements setup for the 3 clean panels
     const panelPath = $('#path');
     const panelAbout = $('#story-about');
@@ -100,7 +100,31 @@ export function initStory() {
       $$('.pn:not(.f) p', panelCraft).forEach((p) => splitWords(p, 'craft-word'));
     }
 
-    if (!calm) {
+    const revealAllStoryElements = () => {
+      gsap.set(storyTrack, { autoAlpha: 1, pointerEvents: 'auto' });
+      gsap.set(storySlider, { clearProps: 'transform', xPercent: 0 });
+      storyTrack.classList.add('is-blinds-done');
+      const heroEl = $('#hero');
+      if (heroEl) heroEl.classList.remove('is-blinds-backdrop');
+      gsap.set(
+        '#story-about .about-wm, #story-about .about-head--left, #story-about .about-head--right, #story-about .about-char, #story-about .about-more, #story-about .about-more__dash, #story-about .about-bio, #story-about .about-bio-word, #story-about .about-meta, #story-about .about-meta__item, #story-about .about-stats, #story-about .about-stats > div, #story-about .about-socials, #story-about .about-portrait-frame, #story-about .about-portrait, #story-about .about-rail, #story-about .about-sun-arc, #path .ttl, #path .cols, #path .col, #path .yrs, #path .yr, #path .m1, #path .m2, #path .path-word, #craft .pn, #craft .pn-art, #craft .pn.f .disp, #craft .pn.f .arc, #craft .pn h3, #craft .craft-word',
+        { clearProps: 'transform,opacity,clipPath,letterSpacing' }
+      );
+      $$('#story-about .cn').forEach((c) => {
+        c.textContent = '0' + c.dataset.n;
+      });
+    };
+
+    // Tablet & Desktop (>= 768px): Full Venetian Blinds + 3-Panel Horizontal Parallax Track
+    mm.add('(min-width: 768px)', () => {
+      if (calm) {
+        revealAllStoryElements();
+        return;
+      }
+
+      let storyTl = null;
+      storyTrack.classList.remove('is-mobile-flow');
+
       // 1. Initial hidden/masked & horizontal parallax states across Pages 1, 2 & 3
       gsap.set('#path .ttl', { opacity: 0, x: 76, y: 20 });
       gsap.set('#path .col', { opacity: 0, x: 64, y: 28 });
@@ -327,20 +351,57 @@ export function initStory() {
 
       // ── STAGE 2 READ BUFFER (t = 6.95 -> 7.35) ──
       storyTl.to({}, { duration: 0.4 }, 6.95);
+    });
 
-    } else {
-      // Reduced motion: all elements revealed immediately
-      gsap.set('#story-about .about-portrait, #path .ttl, #path .col, #path .yr, #path .m1, #path .m2, #path .path-word, #craft .pn, #craft .pn-art, #craft .pn.f .disp, #craft .pn.f .arc, #craft .pn h3, #craft .craft-word', {
-        yPercent: 0,
-        x: 0,
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        rotation: 0,
-        clipPath: 'inset(0% 0% 0% 0%)',
-        letterSpacing: '0em',
+    // Phone (<= 767px): Clean Vertical Scroll Flow + Lightweight Scroll Reveals (Zero horizontal pin or blinds)
+    mm.add('(max-width: 767px)', () => {
+      storyTrack.classList.add('is-mobile-flow');
+      revealAllStoryElements();
+      ScrollTrigger.create({
+        trigger: storyTrack,
+        id: 'story-track',
+        start: 'top top',
+        invalidateOnRefresh: true,
       });
-    }
+
+      if (!calm) {
+        gsap.from('#story-about .about-portrait-frame', {
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#story-about', start: 'top 84%', once: true },
+        });
+        gsap.from('#story-about .about-stats > div', {
+          y: 16,
+          opacity: 0,
+          stagger: 0.06,
+          duration: 0.55,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#story-about .about-stats', start: 'top 90%', once: true },
+        });
+        gsap.from('#path .col', {
+          y: 18,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.6,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#path .cols', start: 'top 88%', once: true },
+        });
+        gsap.from('#craft .pn:not(.f)', {
+          y: 20,
+          opacity: 0,
+          stagger: 0.1,
+          duration: 0.65,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#craft', start: 'top 82%', once: true },
+        });
+      }
+    });
   }
 
   // ── 05 · #pj (PROJECT SHOWCASE) ─────────────────────────
@@ -408,114 +469,31 @@ export function initStory() {
     const TOT = 16.8;
     const W = [0, 2.8, 6.2, 9.6, 13.0];
     const cnt = pjSec.querySelector('.cnt');
-    const pct = pjSec.querySelector('#pct');
-    const o = { v: 0 };
-    let cur0 = -1;
 
-    const reveal = (T, i, t) => {
-      const dr = Q(i, '.dr');
-      const ln = Q(i, '.ln>span');
-      const rl = Q(i, '.rl');
-      const fd = Q(i, '.fd');
-      const cp = Q(i, '.cp');
-      const fx = Q(i, '.fx');
-      const bar = Q(i, '.pj-swiss__bar');
-      const step = Q(i, '.pj-swiss__step');
-      if (bar.length) T.to(bar, { scaleX: 1, duration: 1.0, ease: 'power3.inOut' }, t);
-      if (step.length) T.to(step, { scaleY: 1, duration: 1.1, ease: 'power3.out' }, t + 0.12);
-      if (dr.length) T.to(dr, { strokeDashoffset: 0, stagger: 0.025, duration: 1.4, ease: 'power2.inOut' }, t + 0.15);
-      if (ln.length) T.to(ln, { yPercent: 0, stagger: 0.12, duration: 1.1, ease: 'power3.out' }, t + 0.18);
-      if (rl.length) T.to(rl, { scaleX: 1, stagger: 0.1, duration: 1.1, ease: 'power2.inOut' }, t + 0.35);
-      if (fd.length) T.to(fd, { opacity: 1, y: 0, stagger: 0.08, duration: 0.9, ease: 'power2.out' }, t + 0.45);
-      if (cp.length) T.to(cp, { scale: 1, stagger: 0.06, duration: 0.9, ease: 'back.out(1.5)' }, t + 0.52);
-      if (fx.length) T.to(fx, { opacity: 1, duration: 1.1, ease: 'power2.out' }, t + 0.62);
-    };
+    let TL = null;
 
-    PL.forEach((p, j) => {
-      p.inert = j > 0;
-    });
-    if (B[0]) gsap.set(B[0], { scale: 1.7 });
-
-    const TL = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: pjSec,
-        id: 'projects',
-        start: 'top top',
-        end: '+=1050%',
-        pin: true,
-        scrub: calm ? true : 0.35,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (s) => {
-          const t = s.progress * TOT;
-          let i = 0;
-          for (let idx = W.length - 1; idx >= 1; idx -= 1) {
-            if (t >= W[idx] + 0.7) {
-              i = idx;
-              break;
-            }
-          }
-          if (i !== cur0) {
-            cur0 = i;
-            if (cnt) cnt.textContent = '0' + i + ' / 04';
-            PL.forEach((p, j) => {
-              p.inert = j !== i;
-            });
-          }
-        },
-      },
-    });
-
-    // Reveal plane 0 (Projects Cover Front Page)
-    reveal(TL, 0, 0);
-
-    // 3D DepthGallery Carousel Controllers (only tick while their plate is actively visible)
+    // 3D DepthGallery Carousel Controllers (active on desktop/tablet when visible, always active when visible on mobile stack)
     pjSec.querySelectorAll('[data-pj-carousel]').forEach((el) => {
       const hostPlane = el.closest('.plane');
       initDepthGallery(el, {
         calm,
-        isSectionActive: () =>
-          Boolean(TL.scrollTrigger?.isActive) && !(hostPlane && hostPlane.inert),
+        isSectionActive: () => {
+          if (window.innerWidth <= 767) return true;
+          return Boolean(TL?.scrollTrigger?.isActive) && !(hostPlane && hostPlane.inert);
+        },
       });
     });
 
-    // Planes 1..4 (Projects 01..04) angular wipe transitions & reveals one by one
-    [1, 2, 3, 4].forEach((i) => {
-      const w = W[i];
-      TL.fromTo(
-        PL[i],
-        { clipPath: 'polygon(130% 0%, 100% 0%, 100% 100%, 100% 100%)' },
-        { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, -30% 100%)', duration: 1.8, ease: 'power2.inOut' },
-        w
-      ).fromTo(PL[i - 1], { scale: 1, x: 0 }, { scale: 0.97, x: '-3vw', duration: 1.8, ease: 'power2.inOut' }, w);
-
-      const chrEl = pjSec.querySelector('.chr');
-      if (chrEl) TL.to(chrEl, { color: COL[i], '--act': ACT[i], duration: 0.8 }, w + 0.5);
-      if (B[i - 1]) TL.to(B[i - 1], { scale: 0, duration: 0.6 }, w + 0.4);
-      if (B[i]) TL.to(B[i], { scale: 1.7, duration: 0.6 }, w + 0.6);
-
-      reveal(TL, i, w + 0.9);
-    });
-
-    // Master dial rotation and indicator progress line
-    const hdEl = pjSec.querySelector('.hd');
-    if (hdEl) TL.to(hdEl, { rotation: 360, duration: TOT }, 0);
-    const dguEl = pjSec.querySelector('.dg u');
-    if (dguEl) TL.fromTo(dguEl, { scaleX: 0 }, { scaleX: 1, duration: TOT }, 0);
-    const wingsEl = pjSec.querySelector('#wings');
-    if (wingsEl) {
-      TL.fromTo(
-        wingsEl,
-        { rotation: -2 },
-        { rotation: 2, duration: 4, ease: 'sine.inOut', transformOrigin: '50% 50%' },
-        W[4] + 0.9
-      );
-    }
-    TL.to({}, { duration: 0.01 }, TOT);
-
     const jumpToPlane = (i) => {
-      const st = TL.scrollTrigger;
+      if (window.innerWidth <= 767) {
+        const targetPlane = PL[i];
+        if (!targetPlane) return;
+        const top = targetPlane.getBoundingClientRect().top + window.scrollY;
+        if (lenis) lenis.scrollTo(top, { duration: 1.0 });
+        else window.scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+        return;
+      }
+      const st = TL?.scrollTrigger;
       if (!st || W[i] === undefined) return;
       const y = st.start + (st.end - st.start) * Math.min(1, (W[i] + (i ? 2.4 : 1.4)) / TOT);
       if (lenis) {
@@ -524,6 +502,158 @@ export function initStory() {
         window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
       }
     };
+
+    // Tablet & Desktop (>= 768px): Pinned 1050% Angular Wipe Showcase
+    mm.add('(min-width: 768px)', () => {
+      pjSec.classList.remove('is-mobile-stack');
+      const lnSpansPj = pjSec.querySelectorAll('.ln>span');
+      if (lnSpansPj.length) gsap.set(lnSpansPj, { yPercent: 108 });
+      const fdsPj = pjSec.querySelectorAll('.fd');
+      if (fdsPj.length) gsap.set(fdsPj, { opacity: 0, y: 28 });
+      const rlsPj = pjSec.querySelectorAll('.rl');
+      if (rlsPj.length) gsap.set(rlsPj, { scaleX: 0, transformOrigin: '0 50%' });
+      const cpsPj = pjSec.querySelectorAll('.cp');
+      if (cpsPj.length) gsap.set(cpsPj, { scale: 0, transformOrigin: '50% 50%' });
+      const fxsPj = pjSec.querySelectorAll('.fx');
+      if (fxsPj.length) gsap.set(fxsPj, { opacity: 0 });
+      const swissBarsPj = pjSec.querySelectorAll('.pj-swiss__bar');
+      if (swissBarsPj.length) gsap.set(swissBarsPj, { scaleX: 0, transformOrigin: '0 50%' });
+      const swissStepsPj = pjSec.querySelectorAll('.pj-swiss__step');
+      if (swissStepsPj.length) gsap.set(swissStepsPj, { scaleY: 0, transformOrigin: '50% 100%' });
+
+      let cur0 = -1;
+      const reveal = (T, i, t) => {
+        const dr = Q(i, '.dr');
+        const ln = Q(i, '.ln>span');
+        const rl = Q(i, '.rl');
+        const fd = Q(i, '.fd');
+        const cp = Q(i, '.cp');
+        const fx = Q(i, '.fx');
+        const bar = Q(i, '.pj-swiss__bar');
+        const step = Q(i, '.pj-swiss__step');
+        if (bar.length) T.to(bar, { scaleX: 1, duration: 1.0, ease: 'power3.inOut' }, t);
+        if (step.length) T.to(step, { scaleY: 1, duration: 1.1, ease: 'power3.out' }, t + 0.12);
+        if (dr.length) T.to(dr, { strokeDashoffset: 0, stagger: 0.025, duration: 1.4, ease: 'power2.inOut' }, t + 0.15);
+        if (ln.length) T.to(ln, { yPercent: 0, stagger: 0.12, duration: 1.1, ease: 'power3.out' }, t + 0.18);
+        if (rl.length) T.to(rl, { scaleX: 1, stagger: 0.1, duration: 1.1, ease: 'power2.inOut' }, t + 0.35);
+        if (fd.length) T.to(fd, { opacity: 1, y: 0, stagger: 0.08, duration: 0.9, ease: 'power2.out' }, t + 0.45);
+        if (cp.length) T.to(cp, { scale: 1, stagger: 0.06, duration: 0.9, ease: 'back.out(1.5)' }, t + 0.52);
+        if (fx.length) T.to(fx, { opacity: 1, duration: 1.1, ease: 'power2.out' }, t + 0.62);
+      };
+
+      PL.forEach((p, j) => {
+        p.inert = j > 0;
+      });
+      if (B[0]) gsap.set(B[0], { scale: 1.7 });
+
+      TL = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: pjSec,
+          id: 'projects',
+          start: 'top top',
+          end: '+=1050%',
+          pin: true,
+          scrub: calm ? true : 0.35,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (s) => {
+            const t = s.progress * TOT;
+            let i = 0;
+            for (let idx = W.length - 1; idx >= 1; idx -= 1) {
+              if (t >= W[idx] + 0.7) {
+                i = idx;
+                break;
+              }
+            }
+            if (i !== cur0) {
+              cur0 = i;
+              if (cnt) cnt.textContent = '0' + i + ' / 04';
+              PL.forEach((p, j) => {
+                p.inert = j !== i;
+              });
+            }
+          },
+        },
+      });
+
+      reveal(TL, 0, 0);
+
+      [1, 2, 3, 4].forEach((i) => {
+        const w = W[i];
+        TL.fromTo(
+          PL[i],
+          { clipPath: 'polygon(130% 0%, 100% 0%, 100% 100%, 100% 100%)' },
+          { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, -30% 100%)', duration: 1.8, ease: 'power2.inOut' },
+          w
+        ).fromTo(PL[i - 1], { scale: 1, x: 0 }, { scale: 0.97, x: '-3vw', duration: 1.8, ease: 'power2.inOut' }, w);
+
+        const chrEl = pjSec.querySelector('.chr');
+        if (chrEl) TL.to(chrEl, { color: COL[i], '--act': ACT[i], duration: 0.8 }, w + 0.5);
+        if (B[i - 1]) TL.to(B[i - 1], { scale: 0, duration: 0.6 }, w + 0.4);
+        if (B[i]) TL.to(B[i], { scale: 1.7, duration: 0.6 }, w + 0.6);
+
+        reveal(TL, i, w + 0.9);
+      });
+
+      const hdEl = pjSec.querySelector('.hd');
+      if (hdEl) TL.to(hdEl, { rotation: 360, duration: TOT }, 0);
+      const dguEl = pjSec.querySelector('.dg u');
+      if (dguEl) TL.fromTo(dguEl, { scaleX: 0 }, { scaleX: 1, duration: TOT }, 0);
+      const wingsEl = pjSec.querySelector('#wings');
+      if (wingsEl) {
+        TL.fromTo(
+          wingsEl,
+          { rotation: -2 },
+          { rotation: 2, duration: 4, ease: 'sine.inOut', transformOrigin: '50% 50%' },
+          W[4] + 0.9
+        );
+      }
+      TL.to({}, { duration: 0.01 }, TOT);
+
+      return () => {
+        TL = null;
+      };
+    });
+
+    // Phone (<= 767px): Clean Vertical Stacked Project Plates (No pin, no polygon clip-path)
+    mm.add('(max-width: 767px)', () => {
+      pjSec.classList.add('is-mobile-stack');
+      PL.forEach((p) => {
+        p.inert = false;
+        gsap.set(p, { clearProps: 'clipPath,transform,opacity' });
+      });
+      gsap.set(
+        pjSec.querySelectorAll('.ln>span, .fd, .rl, .cp, .fx, .pj-swiss__bar, .pj-swiss__step'),
+        { clearProps: 'transform,opacity,scaleX,scaleY,yPercent,y' }
+      );
+      pjSec.querySelectorAll('.dr').forEach((e) => {
+        e.style.strokeDashoffset = '0';
+      });
+
+      ScrollTrigger.create({
+        trigger: pjSec,
+        id: 'projects',
+        start: 'top top',
+        invalidateOnRefresh: true,
+      });
+
+      if (!calm) {
+        PL.slice(1).forEach((plane) => {
+          const tx = plane.querySelector('.tx');
+          if (tx) {
+            gsap.from(tx, {
+              y: 20,
+              opacity: 0,
+              duration: 0.6,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: plane, start: 'top 78%', once: true },
+            });
+          }
+        });
+      }
+    });
 
     // Navigation dots & Front Cover directory interactive click-to-scroll + hover preview
     pjSec.querySelectorAll('.dots button').forEach((b, i) =>
@@ -1251,17 +1381,19 @@ export function initStory() {
         scrollTrigger: { trigger: '#split .manifesto-scene', start: 'top 92%', once: true },
       });
 
-      gsap.to('#split .mf-coil--left', {
-        x: -28,
-        y: 12,
-        ease: 'none',
-        scrollTrigger: { trigger: '#split', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
-      });
-      gsap.to('#split .mf-coil--right', {
-        x: 30,
-        y: 14,
-        ease: 'none',
-        scrollTrigger: { trigger: '#split', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+      mm.add('(min-width: 768px)', () => {
+        gsap.to('#split .mf-coil--left', {
+          x: -28,
+          y: 12,
+          ease: 'none',
+          scrollTrigger: { trigger: '#split', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+        });
+        gsap.to('#split .mf-coil--right', {
+          x: 30,
+          y: 14,
+          ease: 'none',
+          scrollTrigger: { trigger: '#split', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+        });
       });
     }
   }
@@ -1381,52 +1513,54 @@ export function initStory() {
         },
       });
 
-      // Ambient quote symbol tweens run only while #contact is in view
-      const xTween = gsap.to('#contact .fq-mark--x', {
-        rotation: 12,
-        y: -4,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        paused: true,
-      });
-      const arrTween = gsap.to('#contact .fq-mark--arr', {
-        x: -6,
-        y: 6,
-        duration: 2.2,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        paused: true,
-      });
-      ScrollTrigger.create({
-        trigger: '#contact',
-        start: 'top bottom',
-        end: 'bottom top',
-        onEnter: () => { xTween.play(); arrTween.play(); },
-        onLeave: () => { xTween.pause(); arrTween.pause(); },
-        onEnterBack: () => { xTween.play(); arrTween.play(); },
-        onLeaveBack: () => { xTween.pause(); arrTween.pause(); },
-      });
+      mm.add('(min-width: 768px)', () => {
+        // Ambient quote symbol tweens run only on Tablet/Desktop while #contact is in view
+        const xTween = gsap.to('#contact .fq-mark--x', {
+          rotation: 12,
+          y: -4,
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          paused: true,
+        });
+        const arrTween = gsap.to('#contact .fq-mark--arr', {
+          x: -6,
+          y: 6,
+          duration: 2.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          paused: true,
+        });
+        ScrollTrigger.create({
+          trigger: '#contact',
+          start: 'top bottom',
+          end: 'bottom top',
+          onEnter: () => { xTween.play(); arrTween.play(); },
+          onLeave: () => { xTween.pause(); arrTween.pause(); },
+          onEnterBack: () => { xTween.play(); arrTween.play(); },
+          onLeaveBack: () => { xTween.pause(); arrTween.pause(); },
+        });
 
-      // Panoramic banner wordmark subtle parallax
-      gsap.fromTo(
-        '#contact .footer-banner__word',
-        { yPercent: 30, opacity: 0.35 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#contact',
-            start: 'top 75%',
-            end: 'bottom bottom',
-            scrub: 0.45,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
+        // Panoramic banner wordmark subtle parallax
+        gsap.fromTo(
+          '#contact .footer-banner__word',
+          { yPercent: 30, opacity: 0.35 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#contact',
+              start: 'top 75%',
+              end: 'bottom bottom',
+              scrub: 0.45,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      });
     }
   }
 

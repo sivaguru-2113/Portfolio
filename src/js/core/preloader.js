@@ -100,10 +100,11 @@ export async function runPreloader({ onReady } = {}) {
 
   const paths = Array.from(sig.querySelectorAll('#strokes path'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isPhone = matchMedia('(max-width: 767px)').matches;
 
-  const DRAW_MS = 3200;    // Time to write the calligraphy signature smoothly
-  const HOLD_MS = 380;     // Brief beat to admire the crimson signature before jelly lift
-  const CURTAIN_MS = 1350; // Natural, silky jelly curtain reveal
+  const DRAW_MS = isPhone ? 2100 : 3200;    // Faster, responsive signature draw on mobile
+  const HOLD_MS = isPhone ? 240 : 380;      // Brief crimson beat before jelly lift
+  const CURTAIN_MS = isPhone ? 900 : 1350;  // Smooth curtain reveal
 
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const easeCalli = (t) => {
@@ -172,9 +173,20 @@ export async function runPreloader({ onReady } = {}) {
     let drawn = false;
     let assetsReady = false;
     let exited = false;
+    let finished = false;
     let sigNameShown = false;
     let currentWordIdx = 0;
     let lastPct = -1;
+
+    // Hard fail-safe watchdog so a backgrounded tab can never stall on is-loading
+    const watchdogId = window.setTimeout(() => {
+      if (finished) return;
+      finished = true;
+      exited = true;
+      onReady?.();
+      done();
+      resolve();
+    }, DRAW_MS + HOLD_MS + CURTAIN_MS + 2200);
 
     preloadAllMediaAndFonts().then(() => {
       assetsReady = true;
@@ -342,9 +354,11 @@ export async function runPreloader({ onReady } = {}) {
           onReady?.();
         }
 
-        if (t < 1) {
+        if (t < 1 && !finished) {
           requestAnimationFrame(step);
-        } else {
+        } else if (!finished) {
+          finished = true;
+          clearTimeout(watchdogId);
           if (!readyCalled) {
             readyCalled = true;
             onReady?.();

@@ -7499,3 +7499,840 @@ main#top.is-resume-exiting {
     bottom: 20px;
   }
 }
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   MOBILE FORM-FACTOR REDESIGN (Phones <= 767px)
+   Tablet (>= 768px) & Desktop retain full horizontal slider, blinds, pins & FX
+   ═════════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* ── Corner Header & Global Safety ── */
+  .corner-word-btn--left {
+    left: 14px;
+  }
+
+  .corner-word-btn--winged {
+    top: 12px;
+    width: 74px;
+    height: 26px;
+  }
+
+  .corner-word-btn--winged span {
+    font-size: 6.8px;
+    letter-spacing: 0.1em;
+  }
+
+  .corner-word-btn--right {
+    top: 15px;
+    right: 16px;
+    font-size: 11.5px;
+  }
+
+  /* Touch devices: keep clean fixed circular social pills without sticky hover expansion */
+  .social-dock,
+  .social-dock--about {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100% !important;
+    max-width: none;
+  }
+
+  .social-btn,
+  .social-dock--about .social-btn {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+  }
+
+  .social-btn .text,
+  .social-btn--whatsapp .text {
+    display: none !important;
+  }
+
+  .social-btn .svgIcon,
+  .social-btn--whatsapp .whatsappSvg {
+    opacity: 1 !important;
+    transform: none !important;
+    width: 18px;
+    height: 18px;
+  }
+
+  .social-btn--whatsapp .sign {
+    width: 100% !important;
+    padding-left: 0 !important;
+  }
+
+  /* ── 01 · HERO (Clean Framed Mobile Zoom, Zero Orbit Clutter) ── */
+  .hero .sun {
+    width: clamp(290px, 80vw, 370px);
+    height: clamp(290px, 80vw, 370px);
+  }
+
+  .hero__portfolio {
+    top: 44%;
+    font-size: clamp(3.2rem, 15.6vw, 4.8rem);
+  }
+
+  .hero__silhouette-anchor {
+    height: clamp(350px, 60svh, 520px);
+    max-width: 96vw;
+  }
+
+  .hero__sig-ribbon {
+    width: min(62vw, 240px);
+  }
+
+  .hero__orbit {
+    display: none !important;
+  }
+
+  .hero__role {
+    top: 57%;
+    width: 94vw;
+    font-size: clamp(2.4rem, 12.2vw, 3.6rem);
+  }
+
+  .hero__hud-left {
+    top: 62px;
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+
+  .hero__hud-coord {
+    font-size: 9px;
+    margin-bottom: 4px;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__hud-tag {
+    font-size: clamp(17px, 4.8vw, 21px);
+    line-height: 1.12;
+  }
+
+  .hero__hud-list {
+    top: 124px;
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero__hud-list li {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(11, 11, 13, 0.14);
+    border: 1px solid rgba(11, 11, 13, 0.18);
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    gap: 5px;
+  }
+
+  .hero__hud-list li i {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* ── 02 · STORY TRACK -> VERTICAL MOBILE FLOW (About -> Journey -> Craft) ── */
+  .story-track,
+  .story-track.is-mobile-flow {
+    margin-top: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    background: var(--char, #1a1a1c) !important;
+  }
+
+  .story-track__pin {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+  }
+
+  .story-track__slider {
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: column !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .s-panel {
+    width: 100% !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0;
+  }
+
+  /* Panel 1: About Me Mobile Vertical Stack */
+  .s-panel--about .about-wm,
+  .s-panel--about .about-rail,
+  .s-panel--about .about-col--1,
+  .s-panel--about .about-col--5,
+  .s-panel--about .about-pager {
+    display: none !important;
+  }
+
+  .about-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px;
+    height: auto !important;
+    padding: 58px 18px 42px !important;
+  }
+
+  .about-col {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .about-col--2 {
+    order: 1;
+    gap: 10px;
+  }
+
+  .about-title {
+    font-size: clamp(32px, 9.6vw, 42px);
+    line-height: 1.02;
+  }
+
+  .about-head--left {
+    gap: 8px;
+  }
+
+  .about-col--3 {
+    order: 2;
+    min-height: 0 !important;
+  }
+
+  .about-portrait-frame {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: 290px !important;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(189, 185, 169, 0.14);
+    overflow: hidden;
+  }
+
+  .about-sun-arc {
+    left: 50% !important;
+    right: auto !important;
+    bottom: -24px !important;
+    transform: translateX(-50%) !important;
+    height: 245px !important;
+    width: auto !important;
+    opacity: 0.96 !important;
+  }
+
+  .about-portrait {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: none !important;
+  }
+
+  .about-col--4 {
+    order: 3;
+    border-top: 0 !important;
+    padding-top: 4px !important;
+    gap: 14px;
+  }
+
+  .about-head--right {
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-left: 0 !important;
+  }
+
+  .about-bio {
+    margin-top: 4px !important;
+    font-size: 14px !important;
+    line-height: 1.56 !important;
+    max-width: none !important;
+  }
+
+  .about-meta {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px !important;
+    margin-top: 4px !important;
+  }
+
+  .about-stats.st {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px 16px !important;
+    margin-top: 6px !important;
+    padding-top: 14px;
+    border-top: 1px solid rgba(189, 185, 169, 0.12);
+  }
+
+  .about-stats .st div,
+  .about-stats > div {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .about-socials {
+    margin-top: 6px !important;
+    padding-top: 16px !important;
+  }
+
+  /* Panel 2: Path / 05-Year Journey Mobile Vertical Block */
+  #path.s-panel--path {
+    display: flex !important;
+    flex-direction: column;
+    gap: 22px;
+    padding: 48px 18px 0 !important;
+    overflow: hidden;
+  }
+
+  #path .ttl,
+  #path .cols,
+  #path .yrs {
+    position: static !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100%;
+    transform: none !important;
+  }
+
+  #path .ttl {
+    font-size: clamp(30px, 9.2vw, 40px);
+    line-height: 1.02;
+  }
+
+  #path .cols {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 16px !important;
+  }
+
+  #path .col {
+    border-right: 0 !important;
+    padding: 0 0 14px !important;
+    margin: 0 !important;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.24);
+  }
+
+  #path .col:last-child {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+    padding-bottom: 0 !important;
+  }
+
+  #path .col h4 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  #path .col p {
+    font-size: 13px;
+    line-height: 1.44;
+    max-width: none;
+  }
+
+  #path .yrs {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 4px;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  #path .yr {
+    font-size: clamp(26px, 9.4vw, 38px) !important;
+    line-height: 0.9;
+  }
+
+  #path .mt {
+    position: relative !important;
+    left: -32px !important;
+    bottom: auto !important;
+    width: calc(100% + 64px) !important;
+    height: 78px !important;
+    margin-top: 0;
+    display: block;
+  }
+
+  #path .m2 {
+    z-index: 1;
+    margin-bottom: -78px;
+  }
+
+  #path .m1 {
+    z-index: 2;
+  }
+
+  /* Panel 3: Craft Mobile Vertical Stack */
+  #craft {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  #craft .pn {
+    flex: none !important;
+    width: 100%;
+    min-height: 0;
+    padding: 24px 18px !important;
+    border-left: 0 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.14);
+    gap: 6px;
+  }
+
+  #craft .pn.f {
+    padding: 36px 18px 26px !important;
+    border-top: 0;
+  }
+
+  #craft .pn.f h2 {
+    font-size: clamp(32px, 9.2vw, 42px);
+    line-height: 1.02;
+  }
+
+  #craft .pn.f br {
+    display: block;
+  }
+
+  #craft .pn:not(.f) h3 {
+    font-size: 19px;
+    margin: 0 0 2px;
+  }
+
+  #craft .pn:not(.f) p {
+    font-size: 13.5px;
+    line-height: 1.48;
+    max-width: none;
+  }
+
+  /* ── 03 · PROJECTS SHOWCASE -> MOBILE VERTICAL CARDS ── */
+  #pj,
+  #pj.is-mobile-stack {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0;
+  }
+
+  #pj .chr {
+    display: none !important;
+  }
+
+  #pj .pj-stage {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #pj .plane {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+  }
+
+  /* Work Index Cover on Mobile */
+  .pj-cover__masthead {
+    padding: 46px 18px 18px !important;
+    gap: 10px;
+  }
+
+  .pj-cover__title {
+    font-size: clamp(38px, 11.5vw, 48px) !important;
+    line-height: 0.9;
+  }
+
+  .pj-cover__mast-right {
+    padding-top: 10px !important;
+  }
+
+  .pj-cover__desc {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .pj-cover__body {
+    display: block !important;
+  }
+
+  .pj-cover__rail {
+    display: none !important;
+  }
+
+  .pj-cover__band {
+    flex: none !important;
+    min-height: 68px;
+    padding: 14px 18px !important;
+    grid-template-columns: 28px minmax(0, 1fr) auto 30px !important;
+    gap: 10px !important;
+  }
+
+  .pj-cover__band.is-preview .pj-cover__b-title {
+    transform: none !important;
+  }
+
+  .pj-cover__b-title {
+    font-size: 19px !important;
+  }
+
+  .pj-cover__b-sub {
+    font-size: 12px !important;
+  }
+
+  /* Project Plates 01..04 on Mobile */
+  #pj .p0,
+  #pj .p1,
+  #pj .p2,
+  #pj .p3 {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 26px 18px 34px !important;
+    gap: 16px;
+  }
+
+  #pj .p0 .pj-swiss,
+  #pj .p1 .pj-swiss,
+  #pj .p2 .pj-swiss,
+  #pj .p3 .pj-swiss {
+    order: 1;
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--pj-accent, var(--red));
+  }
+
+  #pj .pj-swiss__bar,
+  #pj .pj-swiss__step {
+    display: none !important;
+  }
+
+  #pj .p0 .pj-swiss__num,
+  #pj .p1 .pj-swiss__num,
+  #pj .p2 .pj-swiss__num,
+  #pj .p3 .pj-swiss__num {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    font-size: 46px !important;
+    line-height: 0.88 !important;
+    color: var(--pj-accent, var(--red));
+    opacity: 0.92;
+  }
+
+  #pj .pj-swiss__tag {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    font-size: 10px !important;
+    letter-spacing: 0.14em;
+    opacity: 0.78;
+    text-align: right;
+  }
+
+  #pj .ill.pj-carousel-wrap,
+  #pj .flip .ill.pj-carousel-wrap,
+  #pj .p0 .ill.pj-carousel-wrap,
+  #pj .p1 .ill.pj-carousel-wrap,
+  #pj .p2 .ill.pj-carousel-wrap,
+  #pj .p3 .ill.pj-carousel-wrap {
+    order: 2;
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    overflow: hidden !important;
+  }
+
+  .dg-viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .dg-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .dg-card {
+    border-radius: 12px;
+  }
+
+  #pj .tx,
+  #pj .flip .tx,
+  #pj .p0 .tx,
+  #pj .p1 .tx,
+  #pj .p2 .tx,
+  #pj .p3 .tx {
+    order: 3;
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #pj .pj-swiss__title {
+    font-size: clamp(20px, 5.8vw, 24px) !important;
+    line-height: 1.12;
+  }
+
+  #pj .rl {
+    margin: 12px 0 !important;
+    width: 44px;
+  }
+
+  #pj .it {
+    font-size: 15px !important;
+  }
+
+  #pj .tp {
+    margin: 8px 0 18px !important;
+    font-size: 13.5px !important;
+    line-height: 1.54 !important;
+    max-width: none !important;
+  }
+
+  #pj .more {
+    margin-top: 0 !important;
+  }
+
+  /* ── 04 · ACHIEVEMENTS & GALLERY (Compact Mobile Rhythm) ── */
+  .achievements {
+    padding: 52px 18px 48px !important;
+  }
+
+  .ag-head {
+    gap: 18px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .ag-metrics {
+    padding: 14px 0 !important;
+    gap: 14px !important;
+  }
+
+  .ag-filter {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .ag-ledger {
+    margin-bottom: 28px !important;
+  }
+
+  .ag-row {
+    padding: 18px 12px !important;
+  }
+
+  .ag-deck-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .ag-masonry {
+    padding: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  .ag-masonry__grid,
+  .ag-masonry__grid.is-filtered {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .ag-masonry__card {
+    aspect-ratio: 4 / 3 !important;
+    min-height: 132px !important;
+    border-radius: 12px !important;
+  }
+
+  .ag-card__label {
+    padding: 8px 10px !important;
+  }
+
+  .ag-card__label h3 {
+    font-size: 12px !important;
+  }
+
+  .ag-card__label p {
+    display: none;
+  }
+
+  /* ── 05 · BRAND FILM (#rows) — Exact 16:9 Fit, Zero Black Bars ── */
+  #rows,
+  #rows.brand-film {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 24px 12px !important;
+  }
+
+  .brand-film__stage {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  /* ── 06 · MANIFESTO (#split) — Zero Dead Negative Space ── */
+  #split.manifesto {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .manifesto-top {
+    padding: 46px 18px 24px !important;
+    gap: 14px !important;
+  }
+
+  .mf-lg {
+    font-size: clamp(36px, 11.4vw, 54px) !important;
+  }
+
+  .mf-sm {
+    font-size: clamp(24px, 7.6vw, 36px) !important;
+  }
+
+  .mf-pre {
+    font-size: 18px !important;
+  }
+
+  .mf-amp {
+    font-size: 22px !important;
+  }
+
+  .manifesto-scene {
+    flex: none !important;
+    height: 220px !important;
+    min-height: 220px !important;
+  }
+
+  /* ── 07 · CONTACT & FOOTER — Tight & Balanced Mobile Finish ── */
+  #contact {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 52px 18px 0 !important;
+  }
+
+  .top2 {
+    gap: 24px !important;
+  }
+
+  .cta h2 {
+    font-size: clamp(28px, 8.4vw, 38px) !important;
+  }
+
+  .cta__actions {
+    margin-top: 18px !important;
+  }
+
+  .footer-meta-grid {
+    gap: 18px !important;
+  }
+
+  .footer-quote {
+    margin: 22px 0 18px !important;
+    padding: 24px 0 !important;
+    min-height: 0 !important;
+  }
+
+  .fq-stack {
+    font-size: clamp(32px, 10vw, 46px) !important;
+  }
+
+  .fq-script {
+    margin-top: -4px !important;
+    margin-left: 16px !important;
+    font-size: 18px !important;
+  }
+
+  .fq-script__b {
+    margin-left: 20px !important;
+  }
+
+  .fq-mark--x {
+    left: -14px !important;
+    width: 20px !important;
+  }
+
+  .fq-mark--arr {
+    right: -12px !important;
+    width: 24px !important;
+  }
+
+  .foot {
+    margin: 0 !important;
+    padding-top: 16px !important;
+    gap: 10px !important;
+  }
+
+  .footer-banner {
+    height: 82px !important;
+    margin-top: 14px !important;
+  }
+
+  .footer-banner__word {
+    font-size: clamp(44px, 16.5vw, 72px) !important;
+  }
+}

@@ -9,6 +9,8 @@ import { initResume } from './sections/resume.js';
 
 const RETURN_SCROLL_KEY = 'portfolio:returnScroll';
 const SHOULD_RESTORE_KEY = 'portfolio:shouldRestore';
+const LAST_ACTIVE_KEY = 'portfolio:lastActiveAt';
+const IDLE_RELOAD_MS = 3 * 60 * 1000; // Reload cleanly from top if left away >= 3 minutes
 
 const urlParams = new URLSearchParams(window.location.search);
 const isReturning =
@@ -51,6 +53,73 @@ if (!savedScroll) {
   lockScroll(true);
 }
 
+// Track session activity & auto-reload cleanly from landing page if backgrounded/idle past IDLE_RELOAD_MS
+let hiddenAt = 0;
+let lastActivityAt = Date.now();
+let reloadTriggered = false;
+
+const markActivity = () => {
+  const now = Date.now();
+  if (now - lastActivityAt < 1000) return;
+  lastActivityAt = now;
+  try {
+    sessionStorage.setItem(LAST_ACTIVE_KEY, String(now));
+  } catch {}
+};
+
+const forceFreshReloadFromTop = () => {
+  if (reloadTriggered) return;
+  reloadTriggered = true;
+  try {
+    sessionStorage.removeItem(RETURN_SCROLL_KEY);
+    sessionStorage.removeItem(SHOULD_RESTORE_KEY);
+    sessionStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
+  } catch {}
+  window.scrollTo(0, 0);
+  window.location.replace(window.location.pathname);
+};
+
+['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach((evt) => {
+  window.addEventListener(evt, markActivity, { passive: true });
+});
+
+const handleResumeCheck = () => {
+  if (document.visibilityState === 'hidden') {
+    hiddenAt = Date.now();
+    try {
+      sessionStorage.setItem(LAST_ACTIVE_KEY, String(hiddenAt));
+    } catch {}
+    return;
+  }
+  const now = Date.now();
+  let awayMs = hiddenAt ? now - hiddenAt : now - lastActivityAt;
+  try {
+    const storedAt = Number(sessionStorage.getItem(LAST_ACTIVE_KEY) || '0');
+    if (storedAt > 0) awayMs = Math.max(awayMs, now - storedAt);
+  } catch {}
+
+  if (awayMs >= IDLE_RELOAD_MS) {
+    forceFreshReloadFromTop();
+    return;
+  }
+
+  hiddenAt = 0;
+  lastActivityAt = now;
+  try {
+    sessionStorage.setItem(LAST_ACTIVE_KEY, String(now));
+  } catch {}
+  window.dispatchEvent(new CustomEvent('portfolio:resume'));
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+};
+
+document.addEventListener('visibilitychange', handleResumeCheck);
+window.addEventListener('pagehide', () => {
+  hiddenAt = Date.now();
+  try {
+    sessionStorage.setItem(LAST_ACTIVE_KEY, String(hiddenAt));
+  } catch {}
+});
+
 // Track current scroll before outbound or redirect clicks so returning never resets to landing
 document.addEventListener(
   'click',
@@ -61,6 +130,7 @@ document.addEventListener(
     if (!href || href.startsWith('#')) return;
     try {
       sessionStorage.setItem(RETURN_SCROLL_KEY, String(Math.round(window.scrollY)));
+      sessionStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
       if (link.target !== '_blank' && !href.startsWith('mailto:') && !href.startsWith('tel:')) {
         sessionStorage.setItem(SHOULD_RESTORE_KEY, '1');
       }
@@ -69,9 +139,21 @@ document.addEventListener(
   true
 );
 
-// Keep exact position when returning via browser back/forward cache
+// Keep exact position within session window on bfcache back/forward, or reload fresh if stale
 window.addEventListener('pageshow', (event) => {
   if (!event.persisted) return;
+  const now = Date.now();
+  let awayMs = hiddenAt ? now - hiddenAt : now - lastActivityAt;
+  try {
+    const storedAt = Number(sessionStorage.getItem(LAST_ACTIVE_KEY) || '0');
+    if (storedAt > 0) awayMs = Math.max(awayMs, now - storedAt);
+  } catch {}
+  if (awayMs >= IDLE_RELOAD_MS) {
+    forceFreshReloadFromTop();
+    return;
+  }
+  hiddenAt = 0;
+  lastActivityAt = now;
   try {
     const val = Number(sessionStorage.getItem(RETURN_SCROLL_KEY) || '0');
     if (val > 0) {
@@ -80,6 +162,7 @@ window.addEventListener('pageshow', (event) => {
       ScrollTrigger.refresh();
     }
   } catch {}
+  window.dispatchEvent(new CustomEvent('portfolio:resume'));
 });
 
 function boot() {
