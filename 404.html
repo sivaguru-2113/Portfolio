@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>404 — Page Not Found | SIVAGURU P</title>
+  <meta name="theme-color" content="#bdb9a9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/chrome.css" />
+  <link rel="stylesheet" href="/src/css/404.css" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+</head>
+
+<body>
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label" data-cursor-label></span></div>
+  </div>
+
+  <main class="err-page">
+    <section class="err-center" aria-label="404 Page Not Found">
+      <div class="err-visual">
+        <h1 class="err-lockup" aria-label="404">
+          <span class="err-digit" data-text="4" data-err-digit>4</span>
+          <span class="err-emblem-wrap" data-err-emblem-wrap>
+            <img class="err-emblem" data-err-emblem src="/img/jolly-roger.png" alt="0" width="492" height="427"
+              decoding="async" />
+          </span>
+          <span class="err-digit" data-text="4" data-err-digit>4</span>
+        </h1>
+
+        <div class="err-streaks" aria-hidden="true">
+          <span class="err-streak err-streak--dark" data-err-streak="1"></span>
+          <span class="err-streak err-streak--red" data-err-streak="-1"></span>
+          <span class="err-streak err-streak--short" data-err-streak="1"></span>
+          <span class="err-streak err-streak--red-short" data-err-streak="-1"></span>
+        </div>
+      </div>
+
+      <h2 class="err-title" data-err-fade>PAGE NOT FOUND</h2>
+      <p class="err-msg" data-err-fade>Looks like this page drifted off the map.</p>
+
+      <a class="err-back" href="/" id="go-back" data-err-fade>
+        <span>Return Home</span>
+        <i aria-hidden="true">↗</i>
+      </a>
+    </section>
+  </main>
+
+  <script type="module" src="/src/js/404.js"></script>
+</body>
+
+</html>

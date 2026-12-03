@@ -1,0 +1,384 @@
+/* ═══════════════════════════════════════════════════════════════
+   BASE — tokens, resets, typography, primitives
+   The whole site runs on two live variables (--bg / --fg) that
+   GSAP tweens on scroll, so every section transition is a smooth
+   colour morph instead of a hard cut.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Exact Design Tokens */
+  --bone: #bdb9a9;
+  --ink: #000000;
+  --red: #e53434;
+  --char: #1a1a1c;
+  --hair: rgba(26, 26, 28, 0.22);
+  --pad: clamp(20px, 4vw, 56px);
+
+  /* live aliases */
+  --bg: var(--ink);
+  --fg: var(--bone);
+  --accent: var(--red);
+  --paper: var(--bone);
+  --sand: var(--bone);
+  --sand-deep: var(--bone);
+  --wine: var(--red);
+  --gutter: var(--pad);
+  --section-pad: clamp(4rem, 10vh, 8rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* typography */
+  --f-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif: 'Playfair Display', serif;
+  --f-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+.disp {
+  font-weight: 900;
+  font-variation-settings: 'wdth' 110;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+
+.cap {
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.06;
+  transform: translateZ(0);
+  will-change: opacity;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis owns scrolling */
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+}
+
+/* Hide all scrollbars globally */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+body {
+  min-height: 100vh;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--f-sans);
+  font-size: clamp(0.95rem, 0.5vw + 0.85rem, 1.1rem);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* no overflow-x here: a clipping ancestor would break position: sticky */
+}
+
+body.is-loading {
+  height: 100vh;
+  overflow: hidden;
+}
+
+body.is-menu-open {
+  overflow: hidden;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ── typography primitives ─────────────────────────────────── */
+
+.mono {
+  font-family: var(--f-mono);
+  font-size: clamp(0.6rem, 0.42vw + 0.5rem, 0.72rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dim {
+  color: var(--fg-dim);
+}
+
+.accent {
+  color: var(--accent);
+  transition: color 0.4s var(--ease);
+}
+
+.serif-italic {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hollow {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--fg) 55%, transparent);
+  text-stroke: 1px color-mix(in srgb, var(--fg) 55%, transparent);
+}
+
+.section-tag {
+  display: inline-block;
+  padding-bottom: 1.2rem;
+}
+
+.display {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+}
+
+/* section headings, used across the site */
+.statement__text,
+.about__lead,
+.work__title,
+.caps__title,
+.journey__title,
+.research__title,
+.lab__title {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-stretch: 104%;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-size: clamp(2.1rem, 5.4vw, 5.4rem);
+  /* keeps a stray trailing glyph (".", "?") off its own line */
+  text-wrap: balance;
+}
+
+/* ── links & pills ─────────────────────────────────────────── */
+
+.link-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.2em;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(1);
+  transition: transform 0.6s var(--ease);
+}
+
+.link-underline:hover::after {
+  transform-origin: left;
+  animation: link-swipe 0.6s var(--ease);
+}
+
+@keyframes link-swipe {
+  0% { transform: scaleX(1); transform-origin: right; }
+  49% { transform: scaleX(0); transform-origin: right; }
+  50% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+.pill {
+  --pill-bg: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.95em 1.6em;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  isolation: isolate;
+  transition: color 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+
+.pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fg);
+  transform: translateY(101%);
+  transition: transform 0.6s var(--ease);
+}
+
+.pill:hover::before {
+  transform: translateY(0);
+}
+
+.pill:hover {
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.pill--solid {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.pill--solid::before {
+  background: var(--accent);
+}
+
+.pill--solid:hover {
+  color: var(--on-acid);
+  border-color: var(--accent);
+}
+
+.pill .arrow {
+  font-style: normal;
+  font-size: 1.05em;
+  transition: transform 0.5s var(--ease);
+}
+
+.pill:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.arrow {
+  font-style: normal;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
+  animation: pulse-dot 2.4s ease-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); }
+  70% { box-shadow: 0 0 0 0.85em transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ── ambient layers ────────────────────────────────────────── */
+
+/* Two stacked colour fields; JS only animates the top layer's
+   opacity so the page background crossfades on the compositor. */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.veil::before,
+.veil::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.veil::before {
+  background:
+    radial-gradient(58% 46% at 82% 4%, color-mix(in srgb, var(--acid) 7%, transparent) 0%, transparent 66%),
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-deep) 100%);
+}
+
+.veil::after {
+  opacity: var(--cloud-mix);
+  background:
+    radial-gradient(80% 60% at 10% 2%, rgba(189, 185, 169, 0.34) 0%, transparent 58%),
+    linear-gradient(180deg, var(--sand) 0%, var(--sand-deep) 100%);
+}
+
+/* ── scroll reveals (base states; GSAP drives the rest) ────── */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+}
+
+[data-reveal-group] > * {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.split-line {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+/* ── a11y ──────────────────────────────────────────────────── */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px
+  ;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    display: none;
+  }
+}
