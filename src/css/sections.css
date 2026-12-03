@@ -1,8 +1,8 @@
-﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    SECTIONS
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 
-/* â”€â”€ Universal Viewport-Locked Section Base â”€â”€ */
+/* ── Universal Viewport-Locked Section Base ── */
 .sec {
   position: relative;
   width: 100%;
@@ -22,7 +22,7 @@ section,
   width: 100%;
 }
 
-/* â”€â”€ 01 Â· HERO â€” Monumental Editorial Landing (Inspiration 1, 2, 3, 4) â”€â”€ */
+/* ── 01 · HERO — Monumental Editorial Landing (Inspiration 1, 2, 3, 4) ── */
 
 .hero {
   position: relative;
@@ -54,7 +54,7 @@ section,
   transform: translate3d(0px, 0px, 0px) !important;
 }
 
-/* â”€â”€ WebGL Ink-Dissolve Contour Background Canvas (PORTFOLIO section background) â”€â”€ */
+/* ── WebGL Ink-Dissolve Contour Background Canvas (PORTFOLIO section background) ── */
 .hero__gl {
   position: absolute;
   inset: 0;
@@ -66,7 +66,7 @@ section,
   will-change: transform, opacity;
 }
 
-/* â”€â”€ Animated Circle in Red (.sun) (Requested by User) â”€â”€ */
+/* ── Animated Circle in Red (.sun) (Requested by User) ── */
 .sun {
   position: absolute;
   top: 50%;
@@ -137,7 +137,7 @@ section,
   will-change: transform, opacity;
 }
 
-/* â”€â”€ Full Canvas Spatial Hero Stage â”€â”€ */
+/* ── Full Canvas Spatial Hero Stage ── */
 .hero__stage {
   position: absolute;
   inset: 0;
@@ -149,7 +149,7 @@ section,
   pointer-events: none;
 }
 
-/* â”€â”€ Monumental Typography: PORTFOLIO with Solid vs Hollow Stroke (Image 2 & 1) â”€â”€ */
+/* ── Monumental Typography: PORTFOLIO with Solid vs Hollow Stroke (Image 2 & 1) ── */
 .hero__portfolio {
   position: absolute;
   top: 50%;
@@ -159,11 +159,11 @@ section,
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: 'Quilon', sans-serif;
-  font-weight: 700;
-  font-size: clamp(3.9rem, 13.4vw, 13.4rem);
-  line-height: 0.86;
-  letter-spacing: -0.04em;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(5.6rem, 16.5vw, 18rem);
+  line-height: 0.82;
+  letter-spacing: clamp(0.015em, 0.04em, 0.07em);
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
@@ -171,13 +171,13 @@ section,
   will-change: transform, opacity;
 }
 
-/* Solid Bone Letters â€” Layer 1 (Behind Silhouette) */
+/* Solid Bone Letters — Layer 1 (Behind Silhouette) */
 .hero__portfolio--solid {
   color: var(--bone);
   z-index: 2;
 }
 
-/* Hollow Stroked Letters â€” Layer 2 (In Front of Silhouette) */
+/* Hollow Stroked Letters — Layer 2 (In Front of Silhouette) */
 .hero__portfolio--hollow {
   color: transparent;
   -webkit-text-stroke: clamp(1.4px, 0.17vw, 2.4px) var(--bone);
@@ -190,8 +190,8 @@ section,
   will-change: transform;
 }
 
-/* â”€â”€ Sivaguru Silhouette Anchor (Layer 3, Center Horizon) â”€â”€ */
-/* â”€â”€ Clean Hero Silhouette (Pure Standard Silhouette, Zero Hover Mask) â”€â”€ */
+/* ── Sivaguru Silhouette Anchor (Layer 3, Center Horizon) ── */
+/* ── Clean Hero Silhouette (Pure Standard Silhouette, Zero Hover Mask) ── */
 .hero__silhouette-anchor {
   position: absolute;
   bottom: 0;
@@ -235,7 +235,7 @@ section,
   pointer-events: none;
 }
 
-/* â”€â”€ Orbiting Application Cards around Hero Silhouette â”€â”€ */
+/* ── Orbiting Application Cards around Hero Silhouette ── */
 .hero__orbit {
   display: contents;
 }
@@ -278,7 +278,7 @@ section,
   user-select: none;
 }
 
-/* â”€â”€ Scroll-Zoom Knockout Typography & Editorial HUD â”€â”€ */
+/* ── Scroll-Zoom Knockout Typography & Editorial HUD ── */
 .hero__role {
   position: absolute;
   top: 66%;
@@ -288,11 +288,11 @@ section,
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: 'Quilon', sans-serif;
-  font-weight: 700;
-  font-size: clamp(2.85rem, 10.4vw, 11.2rem);
+  font-family: 'Archivo', Impact, sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.3rem, 11.4vw, 12.6rem);
   line-height: 0.92;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
@@ -357,7 +357,7 @@ section,
 .hero__hud-coord {
   display: block;
   margin-bottom: 8px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: clamp(11px, 0.9vw, 13.5px);
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -366,8 +366,8 @@ section,
 
 .hero__hud-tag {
   margin: 0;
-  font-family: var(--f-serif, 'Zodiak', Georgia, serif);
-  font-weight: 700;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
   font-size: clamp(22px, 2.5vw, 38px);
   line-height: 1.06;
   letter-spacing: -0.025em;
@@ -393,7 +393,7 @@ section,
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: clamp(12.5px, 1.15vw, 17px);
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -408,7 +408,7 @@ section,
   flex-shrink: 0;
 }
 
-/* â”€â”€ Vivid Crimson Cursive Signature Ribbon â”€â”€ */
+/* ── Vivid Crimson Cursive Signature Ribbon ── */
 .hero__sig-ribbon {
   position: absolute;
   top: 50%;
@@ -486,14 +486,14 @@ section,
 }
 
 #intro .w em {
-  font-family: 'Zodiak', serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 400;
   font-style: italic;
   color: var(--red);
   letter-spacing: -0.01em;
 }
 
-/* â”€â”€ 03 Â· ORIGIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 03 · ORIGIN ───────────────────────────────────────────── */
 #origin {
   background: var(--char);
   position: relative;
@@ -521,7 +521,7 @@ section,
 }
 
 #origin .beat em {
-  font-family: 'Zodiak', serif;
+  font-family: 'Playfair Display', serif;
   font-style: italic;
   font-weight: 400;
   color: var(--red);
@@ -542,7 +542,7 @@ section,
   z-index: 3;
 }
 
-/* â”€â”€ Sumi-e Sakura Branch & Animated Floating Petals â”€â”€ */
+/* ── Sumi-e Sakura Branch & Animated Floating Petals ── */
 .sakura-rig {
   position: absolute;
   top: -4vh;
@@ -587,7 +587,7 @@ section,
   will-change: transform, opacity;
 }
 
-/* â”€â”€ 04 Â· CRAFT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 04 · CRAFT ────────────────────────────────────────────── */
 #craft {
   display: flex;
   gap: 6px;
@@ -631,7 +631,7 @@ section,
   padding-top: 10px;
   margin-bottom: clamp(14px, 2vh, 22px);
   border-top: 1px solid rgba(0, 0, 0, 0.28);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -682,7 +682,7 @@ section,
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 9px;
   letter-spacing: 0.14em;
   color: rgba(189, 185, 169, 0.68);
@@ -705,7 +705,7 @@ section,
   align-items: center;
   padding-top: 10px;
   border-top: 1px solid rgba(0, 0, 0, 0.28);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 9.5px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -741,9 +741,9 @@ section,
   background: var(--red);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    05 · PROJECTS (SHOWCASE #pj)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 #pj {
   position: relative;
   height: 100vh;
@@ -795,7 +795,7 @@ section,
 
 .pj-cover__title {
   margin: 0;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 900;
   font-size: clamp(44px, 5.4vw, 88px);
   line-height: 0.88;
@@ -824,7 +824,7 @@ section,
 .pj-cover__desc {
   margin: 0;
   max-width: 44ch;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(12.5px, 1vw, 14.5px);
   font-weight: 400;
   line-height: 1.56;
@@ -881,7 +881,7 @@ section,
 }
 
 .pj-cover__b-num {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: clamp(12px, 1.05vw, 15px);
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -897,7 +897,7 @@ section,
 }
 
 .pj-cover__b-title {
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(20px, 2.3vw, 38px);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -907,7 +907,7 @@ section,
 }
 
 .pj-cover__b-sub {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-size: clamp(13px, 1.05vw, 16px);
   color: rgba(189, 185, 169, 0.66);
@@ -917,7 +917,7 @@ section,
 }
 
 .pj-cover__b-year {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.12em;
   color: rgba(189, 185, 169, 0.5);
@@ -1156,7 +1156,7 @@ section,
 }
 
 .pj-folder__front-num {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1164,7 +1164,7 @@ section,
 }
 
 .pj-folder__front-tag {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 9.5px;
   letter-spacing: 0.14em;
   color: rgba(244, 241, 234, 0.72);
@@ -1196,7 +1196,7 @@ section,
 }
 
 .pj-folder__title {
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 800;
   font-size: 17px;
   letter-spacing: -0.02em;
@@ -1204,7 +1204,7 @@ section,
 }
 
 .pj-folder__count {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10.5px;
   letter-spacing: 0.06em;
   color: rgba(189, 185, 169, 0.72);
@@ -1215,7 +1215,7 @@ section,
   border-radius: 999px;
   border: 1px solid rgba(189, 185, 169, 0.24);
   background: rgba(255, 255, 255, 0.06);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10.5px;
   letter-spacing: 0.06em;
   color: var(--bone);
@@ -1316,8 +1316,8 @@ section,
   left: 4.5vw;
   bottom: 59.8%;
   z-index: 2;
-  font: 900 clamp(118px, 15.5vw, 224px) / 0.78 'Zodiak', Georgia, serif;
-  letter-spacing: -0.045em;
+  font: 900 clamp(120px, 16vw, 236px) / 0.72 'Archivo', sans-serif;
+  letter-spacing: -0.055em;
   color: var(--pj-accent);
 }
 
@@ -1353,7 +1353,7 @@ section,
   position: absolute;
   top: 16px;
   left: 20px;
-  font: 600 9.5px / 1 'Quilon', sans-serif;
+  font: 600 9.5px / 1 'Archivo', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--pj-step-fg);
@@ -1362,7 +1362,7 @@ section,
 
 #pj .pj-swiss__title {
   margin: 0;
-  font: 800 clamp(24px, 2.75vw, 42px) / 1.12 'Quilon', sans-serif;
+  font: 800 clamp(24px, 2.75vw, 42px) / 1.12 'Archivo', sans-serif;
   letter-spacing: -0.028em;
   color: currentColor;
 }
@@ -1387,14 +1387,14 @@ section,
   border-radius: 999px;
   color: var(--pj-accent);
   padding: 8px 15px;
-  font: 600 10px / 1 'Quilon', sans-serif;
+  font: 600 10px / 1 'Archivo', sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 #pj .ser {
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.12;
@@ -1419,7 +1419,7 @@ section,
 }
 
 #pj .it {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-size: clamp(15.5px, 1.4vw, 21px);
   line-height: 1.4;
@@ -1428,7 +1428,7 @@ section,
 #pj .tp {
   max-width: 58ch;
   margin: 12px 0 0;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(14px, 1.16vw, 17px);
   line-height: 1.58;
   opacity: .86;
@@ -1445,7 +1445,7 @@ section,
   border: 1.5px solid currentColor;
   border-radius: 99px;
   padding: 4px 12px;
-  font: 600 11px 'Quilon', sans-serif;
+  font: 600 11px 'Archivo', sans-serif;
   letter-spacing: .03em;
 }
 
@@ -1459,7 +1459,7 @@ section,
   text-decoration: none;
   cursor: pointer;
   color: inherit;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
 }
 
 #pj .more b {
@@ -1553,7 +1553,7 @@ section,
   stroke: none;
 }
 
-/* â”€â”€ Anatomy & Manim Craft System (Per-Plane Theme Harmony) â”€â”€ */
+/* ── Anatomy & Manim Craft System (Per-Plane Theme Harmony) ── */
 /* Base defaults */
 #pj .ill .an-base {
   fill: #141417;
@@ -1752,18 +1752,18 @@ section,
 #pj .ill text {
   fill: currentColor;
   stroke: none;
-  font: 600 2.2px 'Quilon', sans-serif;
+  font: 600 2.2px 'Archivo', sans-serif;
 }
 
 #pj .hud-txt {
-  font: 600 2.2px 'Quilon', sans-serif;
+  font: 600 2.2px 'Archivo', sans-serif;
   letter-spacing: .04em;
   fill: currentColor;
   stroke: none !important;
 }
 
 #pj .hud-red {
-  font: 700 2.2px 'Quilon', sans-serif;
+  font: 700 2.2px 'Archivo', sans-serif;
   letter-spacing: .04em;
   fill: #e53434 !important;
   stroke: none !important;
@@ -1776,7 +1776,7 @@ section,
 }
 
 #pj .math-txt {
-  font: italic 2.2px 'Zodiak', Georgia, serif;
+  font: italic 2.2px 'Playfair Display', Georgia, serif;
   fill: currentColor;
   stroke: none !important;
 }
@@ -1896,7 +1896,7 @@ section,
   align-items: baseline;
   justify-content: center;
   gap: 10px;
-  font: 600 10.5px 'Quilon', sans-serif;
+  font: 600 10.5px 'Archivo', sans-serif;
   letter-spacing: .06em;
   color: #bdb9a9;
 }
@@ -1909,7 +1909,7 @@ section,
 }
 
 #pj .sans {
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 800;
   letter-spacing: -.04em;
 }
@@ -1935,7 +1935,7 @@ section,
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  font: 600 10px 'Quilon', sans-serif;
+  font: 600 10px 'Archivo', sans-serif;
   color: #bdb9a9;
 }
 
@@ -1997,7 +1997,7 @@ section,
   align-items: center;
   font-weight: 700;
   font-size: 15px;
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 #pj .lg i {
@@ -2083,7 +2083,7 @@ section,
   position: absolute;
   right: calc(var(--ix) + 22px);
   bottom: calc(var(--by) + 22px);
-  font: 800 13px 'Quilon', sans-serif;
+  font: 800 13px 'Archivo', sans-serif;
   letter-spacing: .08em;
 }
 
@@ -2168,7 +2168,7 @@ section,
   }
 }
 
-/* â”€â”€ 04B Â· ACHIEVEMENTS & GALLERY (#achievements) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 04B · ACHIEVEMENTS & GALLERY (#achievements) ─────────── */
 .achievements {
   position: relative;
   width: 100%;
@@ -2194,7 +2194,7 @@ section,
   padding-bottom: 12px;
   margin-bottom: clamp(18px, 2.8vh, 30px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.22);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2211,7 +2211,7 @@ section,
 
 .ag-title {
   margin: 0;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 800;
   font-size: clamp(46px, 5.8vw, 94px);
   line-height: 0.94;
@@ -2230,7 +2230,7 @@ section,
 }
 
 .ag-title em {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-weight: 600;
   color: var(--red);
@@ -2240,7 +2240,7 @@ section,
 .ag-lead {
   margin: clamp(16px, 2.2vh, 24px) 0 0;
   max-width: 54ch;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.56;
   color: rgba(0, 0, 0, 0.85);
@@ -2270,7 +2270,7 @@ section,
 
 .ag-metric strong {
   display: block;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(22px, 2vw, 32px);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -2281,7 +2281,7 @@ section,
 .ag-metric span {
   display: block;
   margin-top: 6px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 9.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2300,7 +2300,7 @@ section,
   border: 1px solid rgba(0, 0, 0, 0.28);
   background: transparent;
   color: var(--ink);
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -2338,7 +2338,7 @@ section,
   gap: 18px;
   padding: 0 0 10px;
   border-bottom: 1.5px solid var(--ink);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 9.5px;
   letter-spacing: 0.15em;
   color: rgba(0, 0, 0, 0.62);
@@ -2407,7 +2407,7 @@ section,
 }
 
 .ag-row__year {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -2418,7 +2418,7 @@ section,
   display: inline-block;
   padding: 4px 10px;
   border: 1px solid var(--ink);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -2433,7 +2433,7 @@ section,
 
 .ag-row__body h3 {
   margin: 0;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(17px, 1.5vw, 22px);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -2444,7 +2444,7 @@ section,
 .ag-row__body p {
   margin: 6px 0 0;
   max-width: 64ch;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 13.5px;
   line-height: 1.5;
   color: rgba(0, 0, 0, 0.78);
@@ -2453,7 +2453,7 @@ section,
 
 .ag-row__sys {
   justify-self: end;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10px;
   letter-spacing: 0.13em;
   color: var(--red);
@@ -2562,7 +2562,7 @@ section,
   padding: 10px 14px;
   background: var(--char);
   border-top: 1px solid rgba(189, 185, 169, 0.14);
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -2591,7 +2591,7 @@ section,
   padding-bottom: 16px;
   margin-bottom: 18px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.18);
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   color: var(--ink);
 }
 
@@ -2644,7 +2644,7 @@ section,
   background: rgba(0, 0, 0, 0.06);
   border: 1px solid rgba(0, 0, 0, 0.22);
   color: var(--ink);
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -2682,7 +2682,7 @@ section,
   padding: 2px 7px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.14);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10.5px;
   font-weight: 700;
   text-align: center;
@@ -2746,7 +2746,7 @@ section,
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.08);
   color: var(--ink);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -2763,7 +2763,7 @@ section,
   background: rgba(0, 0, 0, 0.06);
   border: 1px solid rgba(0, 0, 0, 0.22);
   color: var(--ink);
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -2926,7 +2926,7 @@ section,
 
 .ag-card__label h3 {
   margin: 0;
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(18px, 1.48vw, 23px);
   font-weight: 600;
   line-height: 1.12;
@@ -2941,7 +2941,7 @@ section,
 
 .ag-card__label p {
   margin: 0;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -2957,7 +2957,7 @@ section,
   border-radius: 999px;
   background: var(--red);
   color: #ffffff;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3104,7 +3104,7 @@ section,
   border-radius: 999px;
   background: rgba(189, 185, 169, 0.1);
   border: 1px solid rgba(189, 185, 169, 0.2);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3190,7 +3190,7 @@ section,
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -3211,7 +3211,7 @@ section,
   background: rgba(189, 185, 169, 0.08);
   border: 1px solid rgba(189, 185, 169, 0.22);
   color: var(--bone);
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -3240,7 +3240,7 @@ section,
 
 .ag-modal__copy h3 {
   margin: 0;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(19px, 1.7vw, 24px);
   font-weight: 800;
   line-height: 1.18;
@@ -3249,7 +3249,7 @@ section,
 
 .ag-modal__copy p {
   margin: 10px 0 0;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 14px;
   line-height: 1.56;
   color: rgba(189, 185, 169, 0.78);
@@ -3258,7 +3258,7 @@ section,
 .ag-modal__label {
   display: block;
   margin-bottom: 8px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3414,7 +3414,7 @@ section,
   }
 }
 
-/* â”€â”€ 06 Â· PATH (Panel 2 inside #story-track) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 06 · PATH (Panel 2 inside #story-track) ──────────────── */
 #path {
   background: var(--bone);
   color: var(--ink);
@@ -3430,10 +3430,10 @@ section,
   position: absolute;
   left: var(--pad);
   top: clamp(58px, 7vh, 84px);
-  font-family: var(--f-serif, 'Zodiak', Georgia, serif);
   font-size: clamp(38px, 5.8vw, 96px);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.04em;
   color: var(--red);
   line-height: 1;
 }
@@ -3480,11 +3480,11 @@ section,
 }
 
 .yr {
-  font-family: var(--f-serif, 'Zodiak', Georgia, serif);
   font-size: min(19vw, 38vh);
   font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 0.84;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
   color: var(--red);
   pointer-events: none;
   user-select: none;
@@ -3500,7 +3500,7 @@ section,
   pointer-events: none;
 }
 
-/* â”€â”€ 07 Â· BRAND FILM (#rows) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 07 · BRAND FILM (#rows) ────────────────────────────────── */
 #rows,
 #rows.brand-film {
   background: #000000;
@@ -3531,7 +3531,7 @@ section,
   box-shadow: 0 0 0 2px rgba(229, 52, 52, 0.72);
 }
 
-/* â”€â”€ 08 Â· MANIFESTO POSTER (#split) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 08 · MANIFESTO POSTER (#split) ──────────────────────────── */
 #split.manifesto {
   position: relative;
   display: flex;
@@ -3564,7 +3564,7 @@ section,
 .mf-title {
   margin: 0;
   color: var(--red);
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   line-height: 0.86;
   letter-spacing: -0.045em;
@@ -3588,21 +3588,21 @@ section,
 }
 
 .mf-lg {
-  font-size: clamp(50px, 6.4vw, 102px);
+  font-size: clamp(50px, 6.8vw, 108px);
   font-style: normal;
   display: inline-block;
-  transform: scaleX(0.92);
+  transform: scaleX(0.84);
   transform-origin: left baseline;
-  margin-right: -0.06em;
+  margin-right: -0.14em;
 }
 
 .mf-sm {
-  font-size: clamp(32px, 4.1vw, 66px);
+  font-size: clamp(32px, 4.2vw, 68px);
   font-style: italic;
   font-weight: 400;
-  transform: scaleX(0.92) translateY(-0.08em);
+  transform: scaleX(0.84) translateY(-0.08em);
   transform-origin: left baseline;
-  margin-right: -0.04em;
+  margin-right: -0.08em;
 }
 
 .mf-pre {
@@ -3625,7 +3625,7 @@ section,
   display: flex;
   align-items: center;
   gap: clamp(8px, 1vw, 14px);
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(11px, 0.88vw, 13px);
   color: var(--char);
   letter-spacing: 0.01em;
@@ -3690,7 +3690,7 @@ section,
   display: block;
 }
 
-/* â”€â”€ 09 Â· CONTACT / FOOTER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 09 · CONTACT / FOOTER ─────────────────────────────────── */
 #contact {
   min-height: 100svh;
   background: var(--char);
@@ -3754,12 +3754,11 @@ section,
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: 'Quilon', sans-serif;
-  font-weight: 700;
-  font-size: clamp(36px, 4.8vw, 78px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  word-spacing: 0.04em;
+  font-family: 'Bebas Neue', 'Archivo', sans-serif;
+  font-size: clamp(48px, 6.2vw, 102px);
+  line-height: 0.96;
+  letter-spacing: 0.035em;
+  word-spacing: 0.1em;
   color: var(--red);
   text-transform: uppercase;
   user-select: none;
@@ -3777,19 +3776,18 @@ section,
 .fq-script {
   position: relative;
   z-index: 3;
-  margin-top: clamp(-10px, -0.5vw, -2px);
-  margin-left: clamp(32px, 8vw, 140px);
-  transform: rotate(-3.5deg);
+  margin-top: clamp(-14px, -0.8vw, -4px);
+  margin-left: clamp(32px, 8vw, 150px);
+  transform: rotate(-4.5deg);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-family: var(--f-script, 'Britney', cursive);
-  font-weight: 600;
-  font-size: clamp(26px, 3vw, 48px);
-  line-height: 1.08;
-  letter-spacing: 0.01em;
+  font-family: 'Permanent Marker', 'Playfair Display', cursive;
+  font-size: clamp(20px, 2.5vw, 39px);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
   color: var(--bone);
-  text-transform: none;
+  text-transform: uppercase;
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9), 2px 2px 0 #141416;
 }
 
@@ -3813,14 +3811,14 @@ section,
   left: -2%;
   right: -2%;
   width: 104%;
-  bottom: -0.18em;
+  bottom: -0.06em;
   height: auto;
 }
 
 .fq-mark--scribble {
   left: -4%;
   width: 112%;
-  bottom: -0.34em;
+  bottom: -0.52em;
   height: auto;
 }
 
@@ -3837,18 +3835,16 @@ section,
 }
 
 .cta h2 {
-  font-family: var(--f-serif, 'Zodiak', Georgia, serif);
   font-size: clamp(36px, 4.3vw, 66px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.04em;
   line-height: 1.04;
   color: var(--bone);
 }
 
 .cta h2 s {
   text-decoration: none;
-  font-style: italic;
-  font-weight: 600;
   color: var(--red);
 }
 
@@ -3938,7 +3934,7 @@ section,
   color: var(--red);
 }
 
-/* Expanding Pill Social Contact Buttons â€” 2-Column Grid with Reserved Expansion Space */
+/* Expanding Pill Social Contact Buttons — 2-Column Grid with Reserved Expansion Space */
 .social-dock {
   display: grid;
   grid-template-columns: repeat(2, minmax(148px, 1fr));
@@ -3989,7 +3985,7 @@ section,
   color: #ffffff;
   width: 112px;
   text-align: center;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 13.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -4096,7 +4092,7 @@ section,
 
 .about-socials__label {
   display: block;
-  font: 700 10px / 1.3 'Quilon', sans-serif;
+  font: 700 10px / 1.3 'Archivo', sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(189, 185, 169, 0.72);
@@ -4292,11 +4288,11 @@ section,
 .footer-banner__word {
   position: relative;
   z-index: 3;
-  font-family: 'Quilon', sans-serif;
-  font-size: clamp(46px, 14.2vw, 212px);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.045em;
+  font-size: clamp(56px, 16vw, 244px);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 106;
+  line-height: 0.74;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   user-select: none;
   padding: 0 0.04em;
@@ -4307,7 +4303,7 @@ section,
   color: transparent;
 }
 
-/* â”€â”€ Responsive Refinements â”€â”€ */
+/* ── Responsive Refinements ── */
 @media (max-width: 800px) {
   nav.pill-nav a:nth-child(n+4) {
     display: none;
@@ -4344,9 +4340,9 @@ section,
 }
 
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    DYNAMIC FLOATING NAV BAR & COMPASS DIAL
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 .nav {
   position: fixed;
   top: 0;
@@ -4370,7 +4366,7 @@ section,
 .lg {
   display: flex;
   align-items: center;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 700;
   font-size: 15px;
   color: inherit;
@@ -4389,7 +4385,7 @@ section,
 .nl {
   display: flex;
   gap: 34px;
-  font: 600 12px 'Quilon', sans-serif;
+  font: 600 12px 'Archivo', sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -4439,9 +4435,9 @@ section,
   transform-origin: 50% 100%;
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    EDITORIAL SECTION BASE & TYPOGRAPHY
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 .s {
   position: relative;
   padding: 15vh 6vw;
@@ -4469,7 +4465,7 @@ section,
 }
 
 .h {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.02;
@@ -4496,7 +4492,7 @@ section,
 }
 
 .eb {
-  font: italic 400 clamp(14px, 1.2vw, 18px) / 1.4 'Zodiak', serif;
+  font: italic 400 clamp(14px, 1.2vw, 18px) / 1.4 'Playfair Display', serif;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -4520,7 +4516,7 @@ section,
 }
 
 .tp {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(14px, 1.1vw, 17px);
   line-height: 1.7;
   opacity: 0.88;
@@ -4538,7 +4534,7 @@ section,
   border: 1.5px solid currentColor;
   border-radius: 99px;
   padding: 4px 12px;
-  font: 600 11px 'Quilon', sans-serif;
+  font: 600 11px 'Archivo', sans-serif;
   letter-spacing: 0.03em;
 }
 
@@ -4548,7 +4544,7 @@ section,
   gap: 12px;
   margin-top: 22px;
   margin-right: 30px;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 700;
   font-size: 13px;
   cursor: pointer;
@@ -4590,9 +4586,9 @@ section,
   stroke: var(--char);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    02 · ABOUT ME (PROFILE & FIG. 01 APPARATUS BLUEPRINT CARD)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 #about {
   min-height: 100svh;
   display: grid;
@@ -4652,7 +4648,7 @@ section,
   position: absolute;
   left: 16px;
   bottom: 12px;
-  font: italic 12px 'Zodiak', serif;
+  font: italic 12px 'Playfair Display', serif;
   opacity: 0.8;
 }
 
@@ -4691,14 +4687,14 @@ section,
 
 .st b {
   display: block;
-  font: 800 clamp(34px, 4.2vw, 70px) / 1 'Quilon', sans-serif;
+  font: 800 clamp(34px, 4.2vw, 70px) / 1 'Archivo', sans-serif;
   letter-spacing: -0.05em;
 }
 
 .st span {
   display: block;
   margin-top: 6px;
-  font: 600 11px 'Quilon', sans-serif;
+  font: 600 11px 'Archivo', sans-serif;
   letter-spacing: 0.06em;
   opacity: 0.8;
 }
@@ -4707,9 +4703,9 @@ section,
   grid-column: 1 / -1;
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    04 · FOCUS (FOUR DISCIPLINES & INTERACTIVE CARDS)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 .fg4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -4775,7 +4771,7 @@ section,
 }
 
 .fc h3 {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(17px, 1.5vw, 22px);
@@ -4786,15 +4782,15 @@ section,
 }
 
 .fc p {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(13px, 1vw, 15px);
   line-height: 1.6;
   opacity: 0.85;
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    07 · APPROACH (ENGINEERING METHODOLOGY & RED PROGRESS LINE)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 #approach {
   position: relative;
   height: 100vh;
@@ -4876,13 +4872,13 @@ section,
 }
 
 .sp small {
-  font: 800 12px 'Quilon', sans-serif;
+  font: 800 12px 'Archivo', sans-serif;
   letter-spacing: 0.1em;
   opacity: 0.7;
 }
 
 .sp h3 {
-  font-family: 'Zodiak', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(26px, 3.2vw, 48px);
@@ -4955,9 +4951,9 @@ section,
   }
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ══════════════════════════════════════════════════════════════
    HORIZONTAL STORY TRACK (#story-track)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ══════════════════════════════════════════════════════════════ */
 .story-track {
   position: relative;
   width: 100%;
@@ -5052,8 +5048,8 @@ section,
 .about-wm {
   position: absolute;
   z-index: 1;
-  font: italic 900 clamp(140px, 16vw, 235px) / 0.84 'Zodiak', Georgia, serif;
-  letter-spacing: -0.04em;
+  font: 900 clamp(140px, 16vw, 235px) / 0.84 'Archivo', sans-serif;
+  letter-spacing: -0.05em;
   color: rgba(189, 185, 169, 0.038);
   pointer-events: none;
   user-select: none;
@@ -5124,7 +5120,7 @@ section,
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font: 700 11px / 1 'Quilon', sans-serif;
+  font: 700 11px / 1 'Archivo', sans-serif;
   letter-spacing: 0.16em;
   color: rgba(189, 185, 169, 0.88);
 }
@@ -5145,8 +5141,8 @@ section,
 
 .about-title {
   margin: 0;
-  font: 700 clamp(38px, 4.15vw, 66px) / 1.05 'Zodiak', Georgia, serif;
-  letter-spacing: -0.03em;
+  font: 800 clamp(38px, 4.15vw, 66px) / 1.05 'Archivo', sans-serif;
+  letter-spacing: -0.035em;
 }
 
 .about-title .ln {
@@ -5170,8 +5166,6 @@ section,
 
 .about-word--red {
   color: #e53434;
-  font-style: italic;
-  font-weight: 600;
 }
 
 .about-word--white {
@@ -5199,7 +5193,7 @@ section,
 }
 
 .about-pager__label {
-  font: 700 10px / 1 'Quilon', sans-serif;
+  font: 700 10px / 1 'Archivo', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -5340,7 +5334,7 @@ section,
   margin-top: 22px;
   padding-bottom: 3px;
   text-decoration: none;
-  font: 700 12px / 1.2 'Quilon', sans-serif;
+  font: 700 12px / 1.2 'Archivo', sans-serif;
   letter-spacing: 0.04em;
   color: #bdb9a9;
   border-bottom: 1.5px solid #e53434;
@@ -5367,7 +5361,7 @@ section,
   text-align: right;
   max-width: 26ch;
   margin: 18px 0 0;
-  font: 400 11.5px / 1.55 'Quilon', sans-serif;
+  font: 400 11.5px / 1.55 'Archivo', sans-serif;
   color: rgba(189, 185, 169, 0.62);
 }
 
@@ -5382,14 +5376,14 @@ section,
 
 .about-meta__item span {
   display: block;
-  font: 700 10px / 1.3 'Quilon', sans-serif;
+  font: 700 10px / 1.3 'Archivo', sans-serif;
   letter-spacing: 0.06em;
   color: rgba(189, 185, 169, 0.78);
 }
 
 .about-meta__item b {
   display: block;
-  font: 700 12px / 1.3 'Quilon', sans-serif;
+  font: 700 12px / 1.3 'Archivo', sans-serif;
   color: #e53434;
 }
 
@@ -5446,7 +5440,7 @@ section,
 }
 
 .s-panel__content .h {
-  font-family: var(--f-serif, 'Zodiak', serif);
+  font-family: var(--f-serif, 'Playfair Display', serif);
   font-size: clamp(2.4rem, 4.4vw, 4.6rem);
   font-weight: 400;
   line-height: 1.05;
@@ -5461,7 +5455,7 @@ section,
 }
 
 .s-panel__desc {
-  font-family: var(--f-sans, 'Quilon', 'Helvetica Neue', Arial, sans-serif);
+  font-family: var(--f-sans, 'Archivo', 'Helvetica Neue', Arial, sans-serif);
   font-size: clamp(1.05rem, 1.35vw, 1.25rem);
   line-height: 1.65;
   letter-spacing: -0.01em;
@@ -5633,7 +5627,7 @@ section,
 }
 
 
-/* â”€â”€ Illustrated Red Moon on Sakura Tree Component (Requested by User) â”€â”€ */
+/* ── Illustrated Red Moon on Sakura Tree Component (Requested by User) ── */
 .sakura-red-moon {
   position: absolute;
   top: 48%;
@@ -5696,9 +5690,9 @@ section,
   will-change: transform;
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    Panel 4: Adversarial Sentinel (Red Spider Lily Rig)
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 .s-panel--lily {
   background: #1a1a1c;
   color: #bdb9a9;
@@ -5753,7 +5747,7 @@ section,
   animation: koiRipplePulse 26s linear infinite reverse;
 }
 
-/* Multi-Flower Spider Lily Cluster â€” Single Plant Botanical Umbel Architecture */
+/* Multi-Flower Spider Lily Cluster — Single Plant Botanical Umbel Architecture */
 .story-lily-cluster {
   position: relative;
   width: 100%;
@@ -5925,7 +5919,7 @@ section,
 }
 
 .story-panel__head .h {
-  font-family: var(--f-serif, 'Zodiak', serif);
+  font-family: var(--f-serif, 'Playfair Display', serif);
   font-size: clamp(2.2rem, 3.8vw, 3.8rem);
   font-weight: 400;
   line-height: 1.08;
@@ -5974,7 +5968,7 @@ section,
   }
 }
 
-/* â”€â”€ Clean Purged Tags, Blinkers, and Markings â”€â”€ */
+/* ── Clean Purged Tags, Blinkers, and Markings ── */
 .trait-badge,
 .s-panel__traits,
 .hero__cred-dot,
@@ -5987,7 +5981,7 @@ section,
   display: none !important;
 }
 
-/* â”€â”€ Hero Enlarging Circle Transitional Statement â”€â”€ */
+/* ── Hero Enlarging Circle Transitional Statement ── */
 .hl {
   position: absolute;
   z-index: 10;
@@ -5996,14 +5990,14 @@ section,
   top: 50%;
   transform: translateY(-50%);
   text-align: center;
-  font: italic 400 clamp(32px, 5.8vw, 96px) / 1.05 'Zodiak', Georgia, serif;
+  font: italic 400 clamp(32px, 5.8vw, 96px) / 1.05 'Playfair Display', Georgia, serif;
   color: var(--ink);
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
 }
 
-/* â”€â”€ Clean Font & Masked Line Reveals for Story Panels â”€â”€ */
+/* ── Clean Font & Masked Line Reveals for Story Panels ── */
 .s-panel__content .h .ln,
 .story-panel__head .h .ln {
   display: block;
@@ -6026,7 +6020,7 @@ section,
   will-change: transform, opacity;
 }
 
-/* â”€â”€ Targeted Responsive Alignment Fixes â”€â”€ */
+/* ── Targeted Responsive Alignment Fixes ── */
 @media (max-width: 900px) {
   .nl {
     display: flex !important;
@@ -6664,9 +6658,9 @@ section,
   }
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════════════════════════════════════
    10 · KINETIC OFF-CANVAS RESUME DRAWER & TRIGGER PILL
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═══════════════════════════════════════════════════════════════ */
 .btn--ghost {
   background: var(--bone);
   border-color: var(--bone);
@@ -6702,7 +6696,7 @@ section,
   box-shadow: none;
   border-radius: 0;
   color: #eae6dc;
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -6914,7 +6908,7 @@ main#top.is-resume-exiting {
 }
 
 .resume-drawer__badge {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -6931,7 +6925,7 @@ main#top.is-resume-exiting {
   background: var(--char);
   border: 1px solid rgba(189, 185, 169, 0.28);
   color: var(--bone);
-  font-family: 'Quilon', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -6987,7 +6981,7 @@ main#top.is-resume-exiting {
   align-items: center;
   gap: 8px;
   margin-left: 6px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -7043,7 +7037,7 @@ main#top.is-resume-exiting {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: rgba(189, 185, 169, 0.72);
@@ -7081,7 +7075,7 @@ main#top.is-resume-exiting {
   border-radius: 5px;
   background: var(--char);
   border: 1px solid rgba(189, 185, 169, 0.24);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 11.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -7155,7 +7149,7 @@ main#top.is-resume-exiting {
 }
 
 .resume-pdf-thumb span {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 700;
   color: rgba(189, 185, 169, 0.85);
@@ -7222,7 +7216,7 @@ main#top.is-resume-exiting {
 
 .resume-pdf-status {
   margin: auto;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Mono', ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.08em;
   color: rgba(189, 185, 169, 0.72);
@@ -7298,7 +7292,7 @@ main#top.is-resume-exiting {
   }
 }
 
-/* â”€â”€ Project Showcase Pure 3D DepthGallery (#pj .p0, .p1, .p2 & .p3) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Project Showcase Pure 3D DepthGallery (#pj .p0, .p1, .p2 & .p3) ─────────── */
 #pj .ill.pj-carousel-wrap,
 #pj .flip .ill.pj-carousel-wrap,
 #pj .p0 .ill.pj-carousel-wrap,
@@ -7506,13 +7500,13 @@ main#top.is-resume-exiting {
   }
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═════════════════════════════════════════════════════════════════════════════
    MOBILE FORM-FACTOR REDESIGN (Phones <= 767px)
    Tablet (>= 768px) & Desktop retain full horizontal slider, blinds, pins & FX
-   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+   ═════════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 767px) {
 
-  /* â”€â”€ Corner Header & Global Safety â”€â”€ */
+  /* ── Corner Header & Global Safety ── */
   .corner-word-btn--left {
     left: 14px;
   }
@@ -7569,7 +7563,7 @@ main#top.is-resume-exiting {
     padding-left: 0 !important;
   }
 
-  /* â”€â”€ 01 Â· HERO (Clean Framed Mobile Zoom, Zero Orbit Clutter) â”€â”€ */
+  /* ── 01 · HERO (Clean Framed Mobile Zoom, Zero Orbit Clutter) ── */
   .hero .sun {
     width: clamp(290px, 80vw, 370px);
     height: clamp(290px, 80vw, 370px);
@@ -7577,8 +7571,7 @@ main#top.is-resume-exiting {
 
   .hero__portfolio {
     top: 44%;
-    font-size: clamp(2.8rem, 13.4vw, 4.3rem);
-    letter-spacing: -0.04em;
+    font-size: clamp(3.2rem, 15.6vw, 4.8rem);
   }
 
   .hero__silhouette-anchor {
@@ -7597,7 +7590,7 @@ main#top.is-resume-exiting {
   .hero__role {
     top: 57%;
     width: 94vw;
-    font-size: clamp(2.15rem, 11vw, 3.2rem);
+    font-size: clamp(2.4rem, 12.2vw, 3.6rem);
   }
 
   .hero__hud-left {
@@ -7646,7 +7639,7 @@ main#top.is-resume-exiting {
     height: 5px;
   }
 
-  /* â”€â”€ 02 Â· STORY TRACK -> VERTICAL MOBILE FLOW (About -> Journey -> Craft) â”€â”€ */
+  /* ── 02 · STORY TRACK -> VERTICAL MOBILE FLOW (About -> Journey -> Craft) ── */
   .story-track,
   .story-track.is-mobile-flow {
     margin-top: 0 !important;
@@ -7938,7 +7931,7 @@ main#top.is-resume-exiting {
     max-width: none;
   }
 
-  /* â”€â”€ 03 Â· PROJECTS SHOWCASE -> MOBILE VERTICAL CARDS â”€â”€ */
+  /* ── 03 · PROJECTS SHOWCASE -> MOBILE VERTICAL CARDS ── */
   #pj,
   #pj.is-mobile-stack {
     height: auto !important;
@@ -8162,7 +8155,7 @@ main#top.is-resume-exiting {
     margin-top: 0 !important;
   }
 
-  /* â”€â”€ 04 Â· ACHIEVEMENTS & GALLERY (Compact Mobile Rhythm) â”€â”€ */
+  /* ── 04 · ACHIEVEMENTS & GALLERY (Compact Mobile Rhythm) ── */
   .achievements {
     padding: 52px 18px 48px !important;
   }
@@ -8226,7 +8219,7 @@ main#top.is-resume-exiting {
     display: none;
   }
 
-  /* â”€â”€ 05 Â· BRAND FILM (#rows) â€” Exact 16:9 Fit, Zero Black Bars â”€â”€ */
+  /* ── 05 · BRAND FILM (#rows) — Exact 16:9 Fit, Zero Black Bars ── */
   #rows,
   #rows.brand-film {
     height: auto !important;
@@ -8240,7 +8233,7 @@ main#top.is-resume-exiting {
     aspect-ratio: 16 / 9 !important;
   }
 
-  /* â”€â”€ 06 Â· MANIFESTO (#split) â€” Zero Dead Negative Space â”€â”€ */
+  /* ── 06 · MANIFESTO (#split) — Zero Dead Negative Space ── */
   #split.manifesto {
     height: auto !important;
     min-height: 0 !important;
@@ -8274,7 +8267,7 @@ main#top.is-resume-exiting {
     min-height: 220px !important;
   }
 
-  /* â”€â”€ 07 Â· CONTACT & FOOTER â€” Tight & Balanced Mobile Finish â”€â”€ */
+  /* ── 07 · CONTACT & FOOTER — Tight & Balanced Mobile Finish ── */
   #contact {
     height: auto !important;
     min-height: 0 !important;
@@ -8305,13 +8298,13 @@ main#top.is-resume-exiting {
   }
 
   .fq-stack {
-    font-size: clamp(28px, 8.6vw, 40px) !important;
+    font-size: clamp(32px, 10vw, 46px) !important;
   }
 
   .fq-script {
-    margin-top: -2px !important;
-    margin-left: 14px !important;
-    font-size: clamp(22px, 6.2vw, 28px) !important;
+    margin-top: -4px !important;
+    margin-left: 16px !important;
+    font-size: 18px !important;
   }
 
   .fq-script__b {
@@ -8340,6 +8333,6 @@ main#top.is-resume-exiting {
   }
 
   .footer-banner__word {
-    font-size: clamp(40px, 14.5vw, 66px) !important;
+    font-size: clamp(44px, 16.5vw, 72px) !important;
   }
 }
