@@ -12,16 +12,30 @@ const SHOULD_RESTORE_KEY = 'portfolio:shouldRestore';
 const LAST_ACTIVE_KEY = 'portfolio:lastActiveAt';
 const IDLE_RELOAD_MS = 3 * 60 * 1000; // Reload cleanly from top if left away >= 3 minutes
 
+const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+const isBrowserReload =
+  navEntry?.type === 'reload' ||
+  (typeof performance !== 'undefined' && performance.navigation?.type === 1);
+
+if (isBrowserReload) {
+  try {
+    sessionStorage.removeItem(RETURN_SCROLL_KEY);
+    sessionStorage.removeItem(SHOULD_RESTORE_KEY);
+    sessionStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
+  } catch {}
+}
+
 const urlParams = new URLSearchParams(window.location.search);
 const isReturning =
-  urlParams.get('return') === '1' ||
-  (() => {
-    try {
-      return sessionStorage.getItem(SHOULD_RESTORE_KEY) === '1';
-    } catch {
-      return false;
-    }
-  })();
+  !isBrowserReload &&
+  (urlParams.get('return') === '1' ||
+    (() => {
+      try {
+        return sessionStorage.getItem(SHOULD_RESTORE_KEY) === '1';
+      } catch {
+        return false;
+      }
+    })());
 
 const savedScroll = (() => {
   if (!isReturning) return 0;
@@ -33,6 +47,10 @@ const savedScroll = (() => {
     return 0;
   }
 })();
+
+try {
+  sessionStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
+} catch {}
 
 if (urlParams.has('return')) {
   urlParams.delete('return');
@@ -204,6 +222,8 @@ function boot() {
 
   runPreloader({
     onReady: () => {
+      window.scrollTo(0, 0);
+      lenis.scrollTo(0, { immediate: true });
       heroIntro.play();
       document.fonts?.ready.then(() => {
         ScrollTrigger.refresh();

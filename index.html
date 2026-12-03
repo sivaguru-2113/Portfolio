@@ -19,6 +19,20 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,400&family=Noto+Serif+JP:wght@300&display=swap"
     rel="stylesheet" />
+  <script>
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if ((nav && nav.type === 'reload') || (performance.navigation && performance.navigation.type === 1)) {
+        sessionStorage.removeItem('portfolio:returnScroll');
+        sessionStorage.removeItem('portfolio:shouldRestore');
+        if (location.search.indexOf('return=') !== -1 || location.hash) {
+          history.replaceState(null, '', location.pathname);
+        }
+        window.scrollTo(0, 0);
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="/src/css/main.css" />
   <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
